@@ -304,19 +304,22 @@ blockquote cite {
   }
 }
 
-/* ---- Photography grid ---- */
+/* ---- Photography (masonry via CSS multi-column) ---- */
+/* Auto-arranges any number of differently sized photos into balanced columns,
+   each photo keeping its natural aspect ratio (no cropping). The column count
+   adapts to the available width. */
 .photo-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 0.5rem;
+  column-width: 220px;
+  column-gap: 0.5rem;
   margin-top: 1.25rem;
 }
 
 .photo {
   display: block;
   width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
+  height: auto;
+  margin: 0 0 0.5rem;
+  break-inside: avoid; /* keep a photo from splitting across columns */
 }
 
 /* ---- Inline images in prose ---- */
