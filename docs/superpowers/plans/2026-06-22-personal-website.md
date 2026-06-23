@@ -170,6 +170,7 @@ module.exports = {
 layout: base.njk
 active: about
 title: Your Name
+permalink: /
 ---
 <h1 class="page-title">{{ site.name }}</h1>
 <div class="prose">
