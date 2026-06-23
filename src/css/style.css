@@ -321,3 +321,24 @@ blockquote cite {
 .photo:hover img {
   opacity: 0.85;
 }
+
+/* ---- Inline images in prose ---- */
+.prose img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.figure {
+  margin: 1.75rem 0;
+}
+
+.figure img {
+  width: 100%;
+}
+
+.figure figcaption {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-top: 0.4rem;
+}
