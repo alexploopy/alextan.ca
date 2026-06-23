@@ -5,6 +5,7 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/js": "js" });
   eleventyConfig.addPassthroughCopy({ "src/img": "img" });
   eleventyConfig.addPassthroughCopy({ "content/photography": "img/photography" });
+  eleventyConfig.addPassthroughCopy({ "content/logos": "img/logos" });
 
   // The content authoring guide is documentation, not a page.
   eleventyConfig.ignores.add("content/README.md");

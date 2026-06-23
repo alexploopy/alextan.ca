@@ -7,9 +7,9 @@ layout: base.njk
   <li class="entry-row">
     <div class="entry-head">
       {% if item.url %}
-      <a class="entry-title" href="{{ item.url | url }}">{{ item.data.title }}</a>
+      <a class="entry-title" href="{{ item.url | url }}">{% if item.data.logo %}<img class="entry-logo" src="{{ item.data.logo | url }}" alt="" />{% endif %}{{ item.data.title }}</a>
       {% else %}
-      <span class="entry-title">{{ item.data.title }}</span>
+      <span class="entry-title">{% if item.data.logo %}<img class="entry-logo" src="{{ item.data.logo | url }}" alt="" />{% endif %}{{ item.data.title }}</span>
       {% endif %}
       <span class="entry-date">{{ item.date | readableDate }}</span>
     </div>
