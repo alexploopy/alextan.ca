@@ -9,17 +9,26 @@ GitHub Pages.
     npm start      # dev server with live reload at http://localhost:8080
     npm run build  # production build into _site/
 
-## Adding content
+## Editing content
 
-- **Experience or project:** add a Markdown file to `src/experiences/` or
-  `src/projects/` with front matter `title`, `date` (YYYY-MM-DD), `description`,
-  then the body. It auto-appears in the list (newest first) and gets a detail page.
-- **Award:** add a Markdown file to `src/awards/` with `title`, `date`,
+All editable content lives in `content/` (the `src/` folder is the machinery —
+layouts, CSS, JS — and normally isn't touched).
+
+- **Experience or project:** add a Markdown file to `content/experiences/` or
+  `content/projects/` with front matter `title`, `date` (YYYY-MM-DD),
+  `description`, then the body. It auto-appears in the list (newest first) and
+  gets a detail page. Embed images with `![alt](/img/...)` (optional caption:
+  `![alt](/img/... "Caption")`).
+- **Award:** add a Markdown file to `content/awards/` with `title`, `date`,
   `description` (no body — awards are list-only).
-- **Person / quote:** add an entry to `src/_data/people.json` or
-  `src/_data/quotes.json`.
-- **New section:** add a folder + a list page that sets `collection`, and add a
-  nav entry in `src/_data/site.js`.
+- **Person / quote:** add an entry to `content/_data/people.json` or
+  `content/_data/quotes.json`.
+- **Photography:** drop image files into `content/photography/` and list them in
+  `content/_data/photography.json` as `{ "src": "/img/photography/<file>", "alt": "..." }`.
+- **Name / tagline / social links / nav:** edit `content/_data/site.js`.
+- **About page text:** edit `content/about.njk`.
+- **New section:** add a list page in `content/` that sets `collection`, and add
+  a nav entry in `content/_data/site.js`.
 
 ## Deployment
 

@@ -13,9 +13,9 @@
   var prevUrl = body.dataset.scrollPrev || "";
   if (!nextUrl && !prevUrl) return;
 
-  var EDGE_PX = 20; // px tolerance for "at the edge"
-  var EDGE_DELAY_MS = 450; // minimum dwell at the edge before a scroll advances
-  var TOP_LOCK_IDLE_MS = 250; // release the on-load lock this long after input stops
+  var EDGE_PX = 25; // px tolerance for "at the edge"
+  var EDGE_DELAY_MS = 125; // minimum dwell at the edge before a scroll advances
+  var TOP_LOCK_IDLE_MS = 25; // release the on-load lock this long after input stops
   var TOP_LOCK_MAX_MS = 1500; // hard cap on the on-load lock
 
   var navigating = false;
