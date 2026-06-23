@@ -250,3 +250,49 @@ blockquote cite {
     animation: none;
   }
 }
+
+/* ---- Scroll-to-next indicator ---- */
+.scroll-indicator {
+  position: fixed;
+  left: 50%;
+  bottom: 1.25rem;
+  transform: translateX(-50%);
+  color: var(--muted);
+  text-decoration: none;
+  line-height: 0;
+  animation: chevron-bounce 1.8s ease-in-out infinite;
+  transition: color 0.2s ease;
+  z-index: 10;
+}
+
+.scroll-indicator:hover {
+  color: var(--text);
+}
+
+@keyframes chevron-bounce {
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(5px);
+  }
+}
+
+/* Cross-document crossfade where supported. */
+@view-transition {
+  navigation: auto;
+}
+
+/* Desktop only: hide the affordance on touch / coarse-pointer devices. */
+@media (hover: none), (pointer: coarse) {
+  .scroll-indicator {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-indicator {
+    animation: none;
+  }
+}
