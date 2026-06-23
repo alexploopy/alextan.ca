@@ -1,0 +1,22 @@
+---
+layout: base.njk
+active: about
+title: Your Name
+permalink: /
+---
+<h1 class="page-title">{{ site.name }}</h1>
+<div class="prose">
+  <p>
+    I seek to understand the systems that structure our reality. This is
+    placeholder copy — replace it with your own introduction.
+  </p>
+  <p>
+    A second paragraph with an inline <a href="https://example.com">link</a> to
+    show the underlined-redirect style.
+  </p>
+</div>
+<hr class="rule" />
+<p class="social">
+  {% for s in site.social %}<a href="{{ s.url }}">{{ s.label }}</a
+  >{% if not loop.last %}&nbsp;&nbsp;&nbsp;{% endif %}{% endfor %}
+</p>

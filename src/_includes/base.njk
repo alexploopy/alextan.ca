@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ title or site.name }}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital@1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{{ '/css/style.css' | url }}" />
+  </head>
+  <body>
+    <div class="layout">
+      <nav class="sidebar">
+        <ul>
+          {% for item in site.nav %}
+          <li>
+            <a
+              href="{{ item.url | url }}"
+              class="nav-link{{ ' active' if item.key == active }}"
+              >{{ item.label }}</a
+            >
+          </li>
+          {% endfor %}
+        </ul>
+      </nav>
+      <main class="content">{{ content | safe }}</main>
+    </div>
+  </body>
+</html>
