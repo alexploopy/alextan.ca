@@ -17,7 +17,7 @@
   if (!nextUrl && !prevUrl) return;
 
   var EDGE_PX = 20; // px tolerance for "at the edge"
-  var IDLE_GAP_MS = 150; // gap with no wheel events => a new, deliberate gesture
+  var IDLE_GAP_MS = 350; // gap with no wheel events => a new, deliberate gesture
   var MAX_STEP = 40; // max px counted per wheel event (caps a fast fling)
   var THRESHOLD = 35; // accumulated capped px needed to navigate
 
