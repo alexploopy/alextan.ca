@@ -3,7 +3,7 @@ layout: base.njk
 ---
 <article class="entry">
   <header class="entry-detail-head">
-    <h1 class="page-title">{{ title }}</h1>
+    <h1 class="page-title">{% if logo %}<img class="entry-logo" src="{{ logo | url }}" alt="" />{% endif %}{{ title }}</h1>
     <span class="entry-date">{{ page.date | readableDate }}</span>
   </header>
   <div class="prose">{{ content | safe }}</div>

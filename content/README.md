@@ -25,10 +25,16 @@ Create a Markdown file in the section folder:
     title: Goodbye, Procore
     date: 2021-11-21
     description: A one-line summary shown under the title.
+    logo: /img/logos/procore.svg   # optional — small icon shown inline before the title
     ---
 
     Body paragraphs (Markdown). It auto-appears in the list (newest first) and
     gets its own detail page.
+
+**Optional logo:** put an image in `logos/` and set `logo: /img/logos/<file>` in
+the front matter. It renders as a small icon inline before the title (in both the
+list and the detail page). Omit `logo` for no icon. Works for experiences and
+projects.
 
     > A blockquote renders as a styled pull-quote.
 

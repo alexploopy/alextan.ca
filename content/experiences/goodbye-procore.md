@@ -2,6 +2,7 @@
 title: Goodbye, Procore
 date: 2021-11-21
 description: Why I left a stable job to bet on myself.
+logo: /img/logos/sample.svg
 ---
 
 This is placeholder detail copy for an experience. Replace it with your own

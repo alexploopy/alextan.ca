@@ -335,3 +335,12 @@ blockquote cite {
   font-size: 0.85rem;
   margin-top: 0.4rem;
 }
+
+/* ---- Inline entry logo (experiences / projects) ---- */
+.entry-logo {
+  height: 0.85em;
+  width: auto;
+  vertical-align: -0.08em;
+  margin-right: 0.4em;
+  border-radius: 2px;
+}
