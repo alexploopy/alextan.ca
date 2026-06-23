@@ -26,9 +26,10 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          # Project repo (served at /<repo-name>/). For a user/org site
-          # (username.github.io) OR a custom domain, set this to "/" instead.
-          PATH_PREFIX: /${{ github.event.repository.name }}/
+          # Served from the root of a custom domain (alextan.ca) / user site, so
+          # no path prefix. (For a project repo served at /<repo-name>/, use
+          # "/${{ github.event.repository.name }}/" instead.)
+          PATH_PREFIX: "/"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
