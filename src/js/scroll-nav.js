@@ -1,8 +1,8 @@
 // Desktop-only: navigate to the next/prev page when you overscroll past the
-// bottom/top. A short pause at the edge absorbs the arriving fling, and
-// sensitivity is tuned PER INPUT TYPE: mouse wheels (chunky, infrequent) trigger
-// easily; trackpads (many tiny events) need a deliberate, sustained push.
-// No-op on touch / coarse-pointer.
+// bottom/top. Single accumulator with a short pause at the edge so a fast fling
+// doesn't jump instantly. One shared parameter set — mouse and trackpad respond
+// differently to it (mouse deltas are large and chunky, trackpad deltas small
+// and frequent). No-op on touch / coarse-pointer.
 (function () {
   if (!window.matchMedia || !window.matchMedia("(pointer: fine)").matches) {
     return;
@@ -14,14 +14,10 @@
   if (!nextUrl && !prevUrl) return;
 
   var EDGE_PX = 5; // px tolerance for "at the edge"
-  var EDGE_PAUSE_MS = 250; // ignore overscroll briefly after reaching the edge
-  var RESET_MS = 250; // idle gap that resets the accumulator
-
-  // Mouse wheel: large discrete deltas -> sensitive (count full delta, low bar).
-  var MOUSE_THRESHOLD = 50;
-  // Trackpad: small continuous deltas -> less sensitive (cap each, high bar).
-  var TRACK_MAX_STEP = 18;
-  var TRACK_THRESHOLD = 220;
+  var EDGE_PAUSE_MS = 200; // ignore overscroll briefly after reaching the edge
+  var MAX_STEP = 40; // max px counted per wheel event (caps a fast fling)
+  var THRESHOLD = 100; // accumulated capped px needed to navigate
+  var RESET_MS = 200; // idle gap that resets the accumulator
 
   var accum = 0;
   var lastTs = 0;
@@ -70,16 +66,8 @@
         return;
       }
 
-      // Mouse wheels report line mode or large pixel deltas; trackpads report
-      // small pixel deltas. Tune sensitivity accordingly.
-      var isMouse = e.deltaMode !== 0 || Math.abs(e.deltaY) >= 50;
-      if (isMouse) {
-        accum += Math.abs(e.deltaY);
-        if (accum >= MOUSE_THRESHOLD) go(url);
-      } else {
-        accum += Math.min(Math.abs(e.deltaY), TRACK_MAX_STEP);
-        if (accum >= TRACK_THRESHOLD) go(url);
-      }
+      accum += Math.min(Math.abs(e.deltaY), MAX_STEP);
+      if (accum >= THRESHOLD) go(url);
     },
     { passive: true }
   );
