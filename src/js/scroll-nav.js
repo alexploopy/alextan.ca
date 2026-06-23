@@ -1,14 +1,8 @@
-// Desktop-only: one scroll action moves one page, and a stop is required between
-// pages. Navigation only happens on a DELIBERATE scroll gesture that begins
-// while already resting at the edge — so:
-//   - Long (scrollable) page: you must scroll to the bottom, let it stop, then
-//     scroll again. A continuous scroll-through never advances.
-//   - Short page (nothing to scroll): you're already at the edge, so one
-//     deliberate scroll advances.
-//   - Between pages: momentum can't chain. After a page loads, leftover inertia
-//     arrives within a few ms (small timestamp ~= small gap) so it's treated as a
-//     continuation, not a fresh gesture, and is ignored until you stop and scroll.
-// No-op on touch / coarse-pointer.
+// Desktop-only: navigate to the next/prev page on a single INTENTIONAL scroll
+// while at the bottom/top. Uses Lethargy (the standard library for telling a
+// real wheel scroll from an inertial/momentum tail) so one scroll = one page:
+// the decaying momentum after a fling is ignored, and a genuine scroll reliably
+// registers. No-op on touch / coarse-pointer.
 (function () {
   if (!window.matchMedia || !window.matchMedia("(pointer: fine)").matches) {
     return;
@@ -20,14 +14,9 @@
   if (!nextUrl && !prevUrl) return;
 
   var EDGE_PX = 20; // px tolerance for "at the edge"
-  var IDLE_GAP_MS = 150; // a stop: gap with no wheel events => a fresh gesture
-  var MAX_STEP = 40; // max px counted per wheel event
-  var THRESHOLD = 40; // accumulated px in the deliberate gesture to navigate
 
-  var accum = 0;
-  var lastTs = 0;
-  var armed = false;
   var navigating = false;
+  var lethargy = typeof Lethargy !== "undefined" ? new Lethargy() : null;
 
   function atBottom() {
     var y = window.scrollY || window.pageYOffset;
@@ -69,33 +58,22 @@
     function (e) {
       if (navigating) return;
 
-      var now = e.timeStamp || 0;
-      var newGesture = now - lastTs > IDLE_GAP_MS;
-      lastTs = now;
+      // Lethargy: 1 = intentional scroll up, -1 = intentional scroll down,
+      // false = inertial/momentum (ignored). Fallback to raw direction if the
+      // library failed to load.
+      var dir = lethargy
+        ? lethargy.check(e)
+        : e.deltaY > 0
+        ? -1
+        : e.deltaY < 0
+        ? 1
+        : false;
+      if (!dir) return;
 
-      var down = e.deltaY > 0;
-      var up = e.deltaY < 0;
-      var url = down ? nextUrl : up ? prevUrl : "";
-      var atEdge = (down && nextUrl && atBottom()) || (up && prevUrl && atTop());
-
-      // Still scrolling page content (not at the relevant edge): disarm. This is
-      // what forces a stop — a scroll-through reaches the edge mid-gesture (no
-      // idle gap) so it never arms and cannot pass into the next page.
-      if (!atEdge || !url) {
-        accum = 0;
-        armed = false;
-        return;
-      }
-
-      // A fresh gesture that STARTS at the edge (i.e. after a stop) is deliberate.
-      if (newGesture) {
-        armed = true;
-        accum = 0;
-      }
-
-      if (armed) {
-        accum += Math.min(Math.abs(e.deltaY), MAX_STEP);
-        if (accum >= THRESHOLD) go(url);
+      if (dir === -1 && nextUrl && atBottom()) {
+        go(nextUrl);
+      } else if (dir === 1 && prevUrl && atTop()) {
+        go(prevUrl);
       }
     },
     { passive: true }
