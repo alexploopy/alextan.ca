@@ -1,0 +1,20 @@
+---
+layout: base.njk
+active: people
+title: People
+---
+<h1 class="page-title">People</h1>
+<div class="prose">
+  <p>
+    This list is a collection of the thinkers, writers, and builders who have
+    influenced me. Replace with your own intro.
+  </p>
+</div>
+<ul class="people-list">
+  {% for p in people %}
+  <li>
+    <a href="{{ p.url }}">{{ p.name }}</a>{% if p.links %}{% for l in p.links %}
+    (<a href="{{ l.url }}">{{ l.label }}</a>){% endfor %}{% endif %}
+  </li>
+  {% endfor %}
+</ul>

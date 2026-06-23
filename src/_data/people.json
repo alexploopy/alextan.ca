@@ -1,0 +1,15 @@
+[
+  {
+    "name": "Albert Einstein",
+    "url": "https://en.wikipedia.org/wiki/Albert_Einstein"
+  },
+  {
+    "name": "Andy Matuschak",
+    "url": "https://andymatuschak.org/",
+    "links": [{ "label": "twitter", "url": "https://twitter.com/andy_matuschak" }]
+  },
+  {
+    "name": "Carl Sagan",
+    "url": "https://en.wikipedia.org/wiki/Carl_Sagan"
+  }
+]
