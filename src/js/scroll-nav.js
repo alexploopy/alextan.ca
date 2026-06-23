@@ -1,22 +1,21 @@
-// Desktop-only: navigate to the next/prev page on a single INTENTIONAL scroll
-// while at the bottom/top. Uses Lethargy (the standard library for telling a
-// real wheel scroll from an inertial/momentum tail) so one scroll = one page:
-// the decaying momentum after a fling is ignored, and a genuine scroll reliably
-// registers. No-op on touch / coarse-pointer.
+// Navigate to the next/prev page on a deliberate gesture at the bottom/top:
+//   - Mouse wheel (desktop): Lethargy tells a real scroll from an inertial tail,
+//     plus a minimum dwell at the edge, so one scroll = one page.
+//   - Touch (mobile): a swipe that BEGINS at the edge (a deliberate extra swipe,
+//     not the scroll that brought you there) past a distance threshold.
+// Both paths share go()/navigate(), the edge tests, the on-load momentum lock,
+// and the chevron visibility. Inert on devices that don't emit the given input.
 (function () {
-  if (!window.matchMedia || !window.matchMedia("(pointer: fine)").matches) {
-    return;
-  }
-
   var body = document.body;
   var nextUrl = body.dataset.scrollNext || "";
   var prevUrl = body.dataset.scrollPrev || "";
   if (!nextUrl && !prevUrl) return;
 
   var EDGE_PX = 25; // px tolerance for "at the edge"
-  var EDGE_DELAY_MS = 125; // minimum dwell at the edge before a scroll advances
+  var EDGE_DELAY_MS = 125; // minimum dwell at the edge before a wheel scroll advances
   var TOP_LOCK_IDLE_MS = 25; // release the on-load lock this long after input stops
   var TOP_LOCK_MAX_MS = 1500; // hard cap on the on-load lock
+  var TOUCH_THRESHOLD = 60; // px of swipe past the edge to advance (mobile)
 
   var navigating = false;
   var lethargy = typeof Lethargy !== "undefined" ? new Lethargy() : null;
@@ -43,11 +42,18 @@
     window.location.assign(url);
   }
 
+  // Shared navigation entry point. dir < 0 -> next page, dir > 0 -> previous.
+  function navigate(dir) {
+    if (navigating || locked) return;
+    if (dir < 0 && nextUrl) go(nextUrl);
+    else if (dir > 0 && prevUrl) go(prevUrl);
+  }
+
   // Absorb leftover momentum from the scroll that navigated here: if we arrived
-  // via a scroll-triggered navigation, lock scrolling at the top until the wheel
-  // input settles, so a hard scroll doesn't carry the new page down before you
-  // can see the top. Standard scroll-lock; passive listeners can't preventDefault,
-  // so the lock uses non-passive ones. Normal link clicks set no flag => no lock.
+  // via a scroll-triggered navigation, lock scrolling at the top until input
+  // settles, so a hard scroll doesn't carry the new page down before you can see
+  // the top. Standard scroll-lock; passive listeners can't preventDefault, so the
+  // lock uses non-passive ones. Normal link clicks set no flag => no lock.
   (function () {
     var fromScrollNav = false;
     try {
@@ -99,6 +105,7 @@
     }
   }
 
+  // ---- Desktop: mouse wheel ----
   // Seed the edge timers from page load so a page that opens already at an edge
   // (e.g. a short page) counts the time you've been there.
   var startTs = window.performance && performance.now ? performance.now() : 0;
@@ -112,10 +119,9 @@
 
       var now = e.timeStamp || 0;
 
-      // Track when each edge was first reached; reset on leaving it. This is the
-      // minimum-pause mechanism (fullPage.js scrollOverflowEndPrevent.delay): a
-      // scroll-through that reaches the bottom can't advance until EDGE_DELAY_MS
-      // has passed since arriving — you must pause at the end.
+      // Track when each edge was first reached; reset on leaving it. Minimum-pause
+      // mechanism (fullPage.js scrollOverflowEndPrevent.delay): a scroll-through
+      // that reaches the bottom can't advance until EDGE_DELAY_MS has passed.
       if (atBottom()) {
         if (!bottomSince) bottomSince = now;
       } else {
@@ -128,8 +134,7 @@
       }
 
       // Lethargy: 1 = intentional scroll up, -1 = intentional scroll down,
-      // false = inertial/momentum (ignored). Fallback to raw direction if the
-      // library failed to load.
+      // false = inertial/momentum (ignored). Fallback to raw direction if absent.
       var dir = lethargy
         ? lethargy.check(e)
         : e.deltaY > 0
@@ -139,10 +144,47 @@
         : false;
       if (!dir) return;
 
-      if (dir === -1 && nextUrl && bottomSince && now - bottomSince >= EDGE_DELAY_MS) {
-        go(nextUrl);
-      } else if (dir === 1 && prevUrl && topSince && now - topSince >= EDGE_DELAY_MS) {
-        go(prevUrl);
+      if (dir === -1 && bottomSince && now - bottomSince >= EDGE_DELAY_MS) {
+        navigate(-1);
+      } else if (dir === 1 && topSince && now - topSince >= EDGE_DELAY_MS) {
+        navigate(1);
+      }
+    },
+    { passive: true }
+  );
+
+  // ---- Mobile: touch swipe ----
+  // Act on touchend (best practice — never on touchstart) with a distance
+  // threshold. The swipe must BEGIN at the edge so the scroll that brought you to
+  // the bottom doesn't itself advance — you lift and swipe again, deliberately.
+  var touchStartY = 0;
+  var swipeFromBottom = false;
+  var swipeFromTop = false;
+
+  window.addEventListener(
+    "touchstart",
+    function (e) {
+      var t = e.touches && e.touches[0];
+      if (!t) return;
+      touchStartY = t.clientY;
+      swipeFromBottom = atBottom();
+      swipeFromTop = atTop();
+    },
+    { passive: true }
+  );
+
+  window.addEventListener(
+    "touchend",
+    function (e) {
+      if (navigating || locked) return;
+      var t = e.changedTouches && e.changedTouches[0];
+      if (!t) return;
+      var dy = touchStartY - t.clientY; // swipe up = positive
+
+      if (dy >= TOUCH_THRESHOLD && swipeFromBottom && atBottom()) {
+        navigate(-1);
+      } else if (dy <= -TOUCH_THRESHOLD && swipeFromTop && atTop()) {
+        navigate(1);
       }
     },
     { passive: true }
