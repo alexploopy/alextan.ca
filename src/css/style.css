@@ -108,6 +108,13 @@ a {
   font-size: 0.9rem;
 }
 
+/* Email shown verbatim (e.g. alex[dot]tan[at]...) as plain text to deter
+   scrapers — intentionally not a mailto link. */
+.social .email {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
 /* ---- Shared list (experiences / projects / awards) ---- */
 .entry-list {
   list-style: none;
