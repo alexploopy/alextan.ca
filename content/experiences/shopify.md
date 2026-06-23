@@ -2,24 +2,19 @@
 title: Shopify
 date: 2026-01-01
 dates: 2026 - 2026
-role: Engineering Intern
+role: Software Engineering Intern
 location: Toronto, ON
-logo: /img/logos/shopify_logo.jpeg
+logo: /img/experiences/logos/shopify_logo.webp
+website: https://www.shopify.com
 ---
 
-This is placeholder detail copy for an experience. Replace it with your own
-writing. Paragraphs are justified to match the reference.
+At Shopify, I was an intern on the Channels Team, working on the backend for the core [Shopify API](https://shopify.dev/docs/api). My work included developing [multi-channel support for sales-channels](https://www.shopify.com/ca/enterprise/blog/multi-channel-marketing) as well as working on the [agentic channels V2 release](https://www.shopify.com/ca/blog/how-agentic-commerce-works). 
 
-A second paragraph, with an inline [link](https://example.com) to demonstrate
-the underlined redirect style inside detail content.
+I met a ton of super cool people and made a lot of new friends. Also, got super good at FIFA and ping pong.
 
-> You cannot swim for new horizons until you have courage to lose sight of the
-> shore.
->
-> <cite>— William Faulkner</cite>
+> Get Sh*t Done.
+> <cite>— Shopify proverb</cite>
 
-A closing paragraph after the styled blockquote.
+![](/img/experiences/shopify/shopify_1.webp "View from the Toronto harbour")
 
-![A placeholder photo](/img/photography/DSC_0029.jpg "A captioned placeholder image")
-
-Here is an inline image ![tiny](/img/photography/DSC_0250.jpg) sitting within a sentence.
+![](/img/experiences/shopify/shopify_2.webp "View from the office")

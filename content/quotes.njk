@@ -5,12 +5,15 @@ title: Quotes
 ---
 {#
   ───────────────────────────────────────────────────────────────────────────
-  This list is driven by content/_data/quotes.json. JSON can't hold comments,
+  This list is driven by content/quotes/quotes.json. JSON can't hold comments,
   so the reference shape lives here (it never renders).
 
   Fields per entry:
     Required:  text         — the quote body
                attribution  — rendered as "— attribution"
+
+  Both fields support inline Markdown, so links work:
+    "Alex Tan via [X](https://x.com/alexploopy)"
 
   Reference shape:
 
@@ -25,8 +28,8 @@ title: Quotes
 <div class="quotes">
   {% for q in quotes %}
   <blockquote class="quote">
-    <p>{{ q.text }}</p>
-    <cite>— {{ q.attribution }}</cite>
+    <p>{{ q.text | mdInline | safe }}</p>
+    <cite>— {{ q.attribution | mdInline | safe }}</cite>
   </blockquote>
   {% endfor %}
 </div>

@@ -169,6 +169,16 @@ a.entry-title:hover::after {
   text-decoration: none;
 }
 
+/* External title link (e.g. an award pointing off-site): "↗" not the in-site
+   "→", and a diagonal nudge on hover. */
+a.entry-title--ext::after {
+  content: "\2197"; /* ↗ */
+}
+
+a.entry-title--ext:hover::after {
+  transform: translate(2px, -2px);
+}
+
 /* Right-side meta: optional location stacked above the date (right-aligned). */
 .entry-meta {
   display: flex;
@@ -244,6 +254,75 @@ a.entry-title:hover::after {
   margin: 0;
 }
 
+/* Company name links off-site on detail pages. Mirrors the list-link pattern
+   (a.entry-title) but uses a persistent "↗" to signal an external destination,
+   distinct from the in-site "→". Heading color at rest; link cue on hover. */
+a.entry-company-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+a.entry-company-link::after {
+  content: "\2197"; /* ↗ */
+  color: var(--muted);
+  margin-left: 0.3em;
+  font-size: 0.7em;
+  display: inline-block;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+a.entry-company-link:hover {
+  text-decoration: underline;
+}
+
+a.entry-company-link:hover::after {
+  color: var(--text);
+  transform: translate(2px, -2px);
+  text-decoration: none;
+}
+
+/* ---- Project links (GitHub / Devpost / live site / …) ----
+   A wrapping row of labeled external links, each with the same persistent "↗"
+   external cue as the company link. Used on the projects list and detail. */
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.1rem 1rem;
+  /* Sits inline on the right of the title row (like the experience date), muted
+     + smaller, so it clearly reads as that project's links — not a new entry. */
+  margin: 0;
+}
+
+.project-link {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.85rem;
+}
+
+.project-link::after {
+  content: "\2197"; /* ↗ */
+  color: var(--muted);
+  margin-left: 0.15em;
+  font-size: 0.7em;
+  display: inline-block;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.project-link:hover,
+.project-link:hover::after {
+  color: var(--text);
+}
+
+.project-link:hover {
+  text-decoration: underline;
+}
+
+.project-link:hover::after {
+  transform: translate(2px, -2px);
+  text-decoration: none;
+}
+
 /* ---- Blockquotes (detail bodies + quotes page) ---- */
 blockquote {
   border-left: 2px solid var(--rule);
@@ -276,6 +355,12 @@ blockquote cite {
 
 .people-list li {
   margin: 0 0 0.35rem;
+}
+
+/* Optional nickname after a person's name — muted and small, an unobtrusive aside. */
+.people-aka {
+  color: var(--muted);
+  font-size: 0.85rem;
 }
 
 /* ---- Quotes page ---- */

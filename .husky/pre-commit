@@ -1,0 +1,4 @@
+# Soft, automatic image handling on commit (never blocks for being non-webp):
+# compresses + converts staged raster images to optimized .webp and rewrites
+# their references. Non-webp images still build fine. See scripts/precommit-images.js.
+node scripts/precommit-images.js

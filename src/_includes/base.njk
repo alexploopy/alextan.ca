@@ -1,10 +1,12 @@
-{%- set scrollNav = page.url | scrollNav(collections, active, site.nav) -%}
+{%- set scrollNav = page.url | scrollNav(collections, active, site.nav, projectOrder) -%}
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{{ title or site.name }}</title>
+    {# Browser-tab title is always the site owner's name — it never changes per
+       page (visible page headings still use each page's own `title`). #}
+    <title>{{ site.name }}</title>
     <link rel="icon" href="{{ '/img/favicon.svg' | url }}" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19,13 +21,11 @@
        speculation rules let Chromium prefetch eagerly too. #}
     {% for p in collections.all %}{% if p.url and p.url != page.url %}<link rel="prefetch" href="{{ p.url | url }}" />
     {% endif %}{% endfor %}
-    {# Preload images too (photography + entry logos) so those pages render instantly. #}
-    {% for ph in photography %}<link rel="prefetch" as="image" href="{{ ph.src | url }}" />
-    {% endfor %}
-    {% for item in collections.experiences %}{% if item.data.logo %}<link rel="prefetch" as="image" href="{{ item.data.logo | url }}" />
-    {% endif %}{% endfor %}
-    {% for item in collections.projects %}{% if item.data.logo %}<link rel="prefetch" as="image" href="{{ item.data.logo | url }}" />
-    {% endif %}{% endfor %}
+    {# Image preloading is intentionally omitted: the eleventyImageTransformPlugin
+       rewrites <img> to hashed <picture> variants whose URLs aren't known at
+       template render time, so preloading the original paths would just fetch
+       files the page never displays. Adjacent pages are prerendered via the
+       speculation rules below, which fetches their (variant) images in context. #}
     <script type="speculationrules">
       {
         "prerender": [

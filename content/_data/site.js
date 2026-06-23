@@ -3,7 +3,7 @@
   Site-wide settings (the live config is below).
 
   Fields:
-    Required:  name     — your name; home <h1> and the <title> fallback
+    Required:  name     — your name; home <h1> and the browser-tab <title> (every page)
                tagline  — short tagline for the site
                nav      — sidebar links AND the order pages scroll through;
                           each entry is { key, label, url } where:

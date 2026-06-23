@@ -1,0 +1,42 @@
+[
+  
+  {
+    "name": "Harland David Sanders",
+    "aka": "Colonel Sanders",
+    "url": "https://en.wikipedia.org/wiki/Colonel_Sanders"
+  },
+  {
+    "name": "Aubrey Graham",
+    "aka": "Drake",
+    "url": "https://en.wikipedia.org/wiki/Drizzy",
+    "links": [
+      { "label": "Spotify",
+        "url": "https://open.spotify.com/artist/3TVXtAsR1Inumwj472S9r4" }
+    ]
+  },
+  {
+    "name": "Toni Kroos",
+    "url": "https://en.wikipedia.org/wiki/Toni_Kroos"
+  },
+  {
+    "name": "Shane Wighton",
+    "aka": "Stuff Made Here",
+    "url": "https://en.wikipedia.org/wiki/Shane_Wighton",
+    "links": [
+      { "label": "YouTube",
+        "url": "https://www.youtube.com/channel/UCj1VqrHhDte54oLgPG4xpuQ" }
+    ]
+  },
+  {
+    "name": "Alan Turing",
+    "url": "https://en.wikipedia.org/wiki/Alan_Turing"
+  },
+  {
+    "name": "Michael Reeves",
+    "url": "https://en.wikipedia.org/wiki/Michael_Reeves_(internet_personality)",
+    "links": [
+      { "label": "YouTube",
+        "url": "https://www.youtube.com/@MichaelReeves" }
+    ]
+  }
+]

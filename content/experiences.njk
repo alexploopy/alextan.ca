@@ -12,14 +12,24 @@ collection: experiences
   Front-matter fields:
     Required:  title        — heading + list-link text
                date         — YYYY-MM-DD; the list sorts newest-first
-    Optional:  description  — one-line summary shown under the title in the list
+    Optional:  description  — one-line summary under the title in the list;
+                              supports inline Markdown links, e.g. [text](url)
+
+  The text meta fields (role, location) also accept inline Markdown links. A
+  value that *starts* with "[" must be quoted so YAML doesn't read it as a list,
+  e.g.  location: "[Waterloo](https://uwaterloo.ca)".
 
   Body features (all optional Markdown):
     • Paragraphs            — render as justified prose on the detail page
     • Inline links          — [text](https://example.com), underlined-redirect style
-    • Blockquote pull-quote — > line, with an optional <cite>— Attribution</cite>
+    • Blockquote pull-quote — > line, with an optional <cite>— Attribution</cite>;
+                              the attribution can hold a link, e.g.
+                              > <cite>— [Author](https://example.com)</cite>
     • Standalone image      — alone in its own paragraph; becomes a <figure>, and
-                              an image "title" in quotes becomes its <figcaption>
+                              an image "title" in quotes becomes its <figcaption>.
+                              The caption supports inline Markdown, so links work:
+                              "Caption with a [link](https://example.com)" — use
+                              Markdown link syntax, not raw <a> (quotes break it)
     • Inline image          — inside a sentence; stays a plain <img>, no figure
 
   Each .md file automatically gets its own detail page and joins the
@@ -41,8 +51,8 @@ collection: experiences
       >
       > <cite>— William Faulkner</cite>
 
-      ![alt text](/img/photography/photo-1.svg "Optional caption")
+      ![alt text](/img/experiences/acme/photo-1.webp "Optional caption")
 
-      Here is an inline image ![alt](/img/photography/photo-2.svg) in a sentence.
+      Here is an inline image ![alt](/img/experiences/acme/photo-2.webp) in a sentence.
   ───────────────────────────────────────────────────────────────────────────
 #}

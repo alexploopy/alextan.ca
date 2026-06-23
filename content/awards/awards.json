@@ -1,5 +1,5 @@
 {
   "tags": "awards",
-  "active": "awards",
-  "permalink": false
+  "layout": "entry.njk",
+  "active": "awards"
 }

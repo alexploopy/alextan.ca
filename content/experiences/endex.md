@@ -4,9 +4,10 @@ date: 2026-09-01
 dates: 2026
 role: Incoming Software Engineering Intern
 location: New York, NY
-logo: /img/logos/endexai_logo.jpeg
+logo: /img/experiences/logos/endexai_logo.webp
+website: https://endex.ai
 ---
 
-<a href="https://endex.ai/">Endex.ai</a>, <a href ="https://openai.com/index/endex/">backed by OpenAI.</a>
+<a href ="https://openai.com/index/endex/">Backed by OpenAI.</a>
 
-Core Agent Team. Incoming F26.
+![](/img/experiences/endex/endex_1.webp "OpenAI x Endex")
