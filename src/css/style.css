@@ -1,4 +1,252 @@
-/* Placeholder — full styling added in Task 2. */
+:root {
+  --bg: #faf9f6;
+  --text: #1a1a1a;
+  --muted: #a3a3a3;
+  --rule: #e5e3dd;
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+  --content-width: 620px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
-  font-family: system-ui, sans-serif;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ---- Layout: sidebar + content ---- */
+.layout {
+  display: flex;
+  gap: 2.5rem;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 5.5rem 1.5rem 4rem;
+  animation: fade-in 0.6s ease both;
+}
+
+.sidebar {
+  flex: 0 0 110px;
+  border-right: 1px solid var(--rule);
+  padding-right: 1.5rem;
+}
+
+.sidebar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  text-align: right;
+}
+
+.sidebar li {
+  margin: 0 0 0.35rem;
+}
+
+.nav-link {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--text);
+}
+
+.nav-link.active {
+  color: var(--text);
+}
+
+.content {
+  flex: 1 1 auto;
+  max-width: var(--content-width);
+  min-width: 0;
+}
+
+/* ---- Typography ---- */
+.page-title {
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0 0 1.5rem;
+}
+
+.prose p {
+  text-align: justify;
+  hyphens: auto;
+  margin: 0 0 1.1rem;
+}
+
+a {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.rule {
+  border: none;
+  border-top: 1px solid var(--rule);
+  margin: 2rem 0 1.25rem;
+}
+
+.social a {
+  font-size: 0.9rem;
+}
+
+/* ---- Shared list (experiences / projects / awards) ---- */
+.entry-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.entry-row {
+  margin: 0 0 1.1rem;
+}
+
+.entry-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.entry-title {
+  color: var(--text);
+}
+
+a.entry-title {
+  text-decoration: none;
+}
+
+a.entry-title:hover {
+  text-decoration: underline;
+}
+
+.entry-date {
+  color: var(--muted);
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.entry-desc {
+  color: var(--muted);
+  margin: 0.15rem 0 0;
+  font-size: 0.92rem;
+}
+
+/* ---- Detail page (experiences / projects) ---- */
+.entry-detail-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.entry-detail-head .page-title {
+  margin: 0;
+}
+
+/* ---- Blockquotes (detail bodies + quotes page) ---- */
+blockquote {
+  border-left: 2px solid var(--rule);
+  margin: 1.75rem 0;
+  padding: 0.1rem 0 0.1rem 1.25rem;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.1rem;
+  line-height: 1.55;
+}
+
+blockquote p {
+  margin: 0 0 0.5rem;
+  text-align: left;
+}
+
+blockquote cite {
+  display: block;
+  font-family: var(--sans);
+  font-style: normal;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* ---- People page ---- */
+.people-list {
+  margin: 1.25rem 0 0;
+  padding-left: 1.25rem;
+}
+
+.people-list li {
+  margin: 0 0 0.35rem;
+}
+
+/* ---- Quotes page ---- */
+.quotes blockquote {
+  margin: 1.5rem 0;
+}
+
+/* ---- Responsive: stack on mobile ---- */
+@media (max-width: 640px) {
+  .layout {
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 2.5rem 1.25rem 3rem;
+  }
+
+  .sidebar {
+    flex: none;
+    border-right: none;
+    border-bottom: 1px solid var(--rule);
+    padding: 0 0 1rem;
+  }
+
+  .sidebar ul {
+    text-align: left;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.1rem;
+  }
+
+  .sidebar li {
+    margin: 0;
+  }
+
+  .content {
+    max-width: none;
+  }
+
+  .prose p {
+    text-align: left;
+    hyphens: manual;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layout {
+    animation: none;
+  }
 }
