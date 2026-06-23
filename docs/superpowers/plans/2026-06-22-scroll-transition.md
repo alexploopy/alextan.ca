@@ -23,26 +23,32 @@
 
 ---
 
-### Task 1: Computed traversal data (`scrollNav`)
+### Task 1: `scrollNav` traversal filter
 
 **Files:**
-- Create: `src/_data/eleventyComputed.js`
+- Modify: `.eleventy.js`
+
+**Note:** A render-time filter is used rather than `src/_data/eleventyComputed.js`
+because `collections` is NOT fully populated during the computed-data phase
+(only the first-built collection appears), which breaks detail-page traversal.
+The filter runs during template rendering, when `collections` is complete.
 
 **Interfaces:**
-- Consumes: Eleventy data cascade — `data.site.nav` (array of `{key,label,url}`), `data.page.url` (string or false), `data.active` (string), `data.collections` (object of arrays; items have `.url`).
-- Produces: global computed key `scrollNav` available to every template as `{ next: string, prev: string }` (empty string = no target).
+- Consumes: filter args — `url` (string or false), `collections` (object of arrays; items have `.url`), `active` (string), `nav` (array of `{key,label,url}`).
+- Produces: filter `scrollNav` returning `{ next: string, prev: string }` (empty string = no target). Invoked in templates as `page.url | scrollNav(collections, active, site.nav)`.
 
-- [ ] **Step 1: Create `src/_data/eleventyComputed.js`**
+- [ ] **Step 1: Add the `scrollNav` filter to `.eleventy.js`**
+
+Immediately after the `readableDate` filter block, add:
 
 ```js
-// Computes per-page scroll navigation targets.
-// Returns root-relative URLs (templates apply the `| url` filter). "" = stop.
-module.exports = {
-  scrollNav: (data) => {
-    const url = data.page.url;
-    if (!url) return { next: "", prev: "" }; // permalink:false pages (awards items)
+  // Per-page scroll navigation targets. Computed at render time (NOT in
+  // eleventyComputed, where `collections` is not yet fully built).
+  // Returns root-relative URLs ("" = stop); the template applies `| url`.
+  eleventyConfig.addFilter("scrollNav", (url, collections, active, nav) => {
+    if (!url) return { next: "", prev: "" };
 
-    const navUrls = (data.site.nav || []).map((n) => n.url);
+    const navUrls = (nav || []).map((n) => n.url);
     const navIdx = navUrls.indexOf(url);
 
     // Main nav page: linear, stop at both ends.
@@ -53,10 +59,10 @@ module.exports = {
       };
     }
 
-    // Detail page: traverse within its section in display order (newest-first).
-    const active = data.active;
+    // Detail page: traverse within its section in display order (newest-first),
+    // returning to the section list at either boundary.
     const listUrl = "/" + active + "/";
-    const items = ((data.collections && data.collections[active]) || [])
+    const items = ((collections && collections[active]) || [])
       .slice()
       .reverse();
     const i = items.findIndex((item) => item.url === url);
@@ -66,22 +72,19 @@ module.exports = {
       prev: i > 0 ? items[i - 1].url : listUrl,
       next: i < items.length - 1 ? items[i + 1].url : listUrl,
     };
-  },
-};
+  });
 ```
 
-- [ ] **Step 2: Verify it computes without breaking the build**
-
-This task has no visible output yet (Task 2 renders it). Confirm the build still succeeds and the data file is valid by temporarily echoing into a page is unnecessary — just build.
+- [ ] **Step 2: Verify the build still succeeds**
 
 Run: `npx @11ty/eleventy 2>&1 | tail -2`
-Expected: `Wrote 10 files` (or similar), no errors.
+Expected: `Wrote 10 files` (or similar), no errors. (Output is wired up in Task 2.)
 
 - [ ] **Step 3: Commit**
 
 ```bash
-git add src/_data/eleventyComputed.js
-git commit -m "feat: compute per-page scrollNav next/prev targets"
+git add .eleventy.js
+git commit -m "feat: add scrollNav traversal filter"
 ```
 
 ---
@@ -92,10 +95,22 @@ git commit -m "feat: compute per-page scrollNav next/prev targets"
 - Modify: `src/_includes/base.njk`
 
 **Interfaces:**
-- Consumes: `scrollNav` (Task 1); the `| url` filter (existing).
+- Consumes: the `scrollNav` filter (Task 1); the `| url` filter (existing).
 - Produces: `<body data-scroll-next data-scroll-prev>` and a conditional
   `<a class="scroll-indicator" href=…>` chevron read by Task 4's script and
   styled by Task 3.
+
+- [ ] **Step 1a: Compute `scrollNav` at the top of `src/_includes/base.njk`**
+
+Add as the very first line of the file (the `{%- -%}` trims whitespace so no
+blank line precedes the doctype):
+
+```njk
+{%- set scrollNav = page.url | scrollNav(collections, active, site.nav) -%}
+<!doctype html>
+```
+
+(The existing first line `<!doctype html>` becomes the second line.)
 
 - [ ] **Step 1: Add data attributes to the `<body>` tag**
 

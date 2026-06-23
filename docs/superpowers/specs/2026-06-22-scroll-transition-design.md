@@ -29,8 +29,10 @@ advance to the next page. Desktop only; touch devices keep normal scrolling.
 
 ## Traversal model
 
-A single computed-data file `src/_data/eleventyComputed.js` assigns every page a
-`scrollNav` object:
+A render-time Eleventy filter `scrollNav` (defined in `.eleventy.js`, invoked
+from the base layout) assigns every page a `scrollNav` object. (A filter is used
+rather than `eleventyComputed` because `collections` is not fully populated
+during the computed-data phase, which broke detail-page traversal.)
 
 ```
 scrollNav = { next: <root-relative URL or "">, prev: <root-relative URL or ""> }
@@ -57,11 +59,12 @@ All URLs produced are root-relative; templates apply the `| url` filter so the
 
 ## Components
 
-### 1. Computed data — `src/_data/eleventyComputed.js`
+### 1. Filter — `scrollNav` in `.eleventy.js`
 
-Exports `{ scrollNav: (data) => ({ next, prev }) }` implementing the traversal
-model above using `data.site.nav`, `data.page.url`, `data.active`, and
-`data.collections`.
+`eleventyConfig.addFilter("scrollNav", (url, collections, active, nav) => ({ next, prev }))`
+implementing the traversal model above. Invoked from the base layout as
+`{% set scrollNav = page.url | scrollNav(collections, active, site.nav) %}`,
+where `collections` is fully built at render time.
 
 ### 2. Base layout — `src/_includes/base.njk` (modified)
 
@@ -109,7 +112,7 @@ Add `eleventyConfig.addPassthroughCopy("src/js");` so the script is copied to
 
 ## Data flow
 
-1. At build time, `eleventyComputed.scrollNav` computes `{next, prev}` per page.
+1. At render time, the `scrollNav` filter computes `{next, prev}` per page.
 2. `base.njk` writes them to `<body>` data attributes and conditionally renders
    the chevron link.
 3. At runtime, `scroll-nav.js` (desktop only) reads the data attributes and
