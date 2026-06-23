@@ -15,11 +15,14 @@
 
   var EDGE_PX = 20; // px tolerance for "at the edge"
   var EDGE_DELAY_MS = 450; // minimum dwell at the edge before a scroll advances
+  var TOP_LOCK_IDLE_MS = 250; // release the on-load lock this long after input stops
+  var TOP_LOCK_MAX_MS = 1500; // hard cap on the on-load lock
 
   var navigating = false;
   var lethargy = typeof Lethargy !== "undefined" ? new Lethargy() : null;
   var bottomSince = 0; // when the bottom edge was reached (0 = not at bottom)
   var topSince = 0; // when the top edge was reached (0 = not at top)
+  var locked = false; // briefly true after arriving via a scroll-nav (see below)
 
   function atBottom() {
     var y = window.scrollY || window.pageYOffset;
@@ -32,8 +35,48 @@
   function go(url) {
     if (!url || navigating) return;
     navigating = true;
+    // Mark that the NEXT page is being entered via a scroll, so it can absorb the
+    // leftover momentum of this gesture.
+    try {
+      sessionStorage.setItem("scrollNavPending", "1");
+    } catch (err) {}
     window.location.assign(url);
   }
+
+  // Absorb leftover momentum from the scroll that navigated here: if we arrived
+  // via a scroll-triggered navigation, lock scrolling at the top until the wheel
+  // input settles, so a hard scroll doesn't carry the new page down before you
+  // can see the top. Standard scroll-lock; passive listeners can't preventDefault,
+  // so the lock uses non-passive ones. Normal link clicks set no flag => no lock.
+  (function () {
+    var fromScrollNav = false;
+    try {
+      fromScrollNav = sessionStorage.getItem("scrollNavPending") === "1";
+      sessionStorage.removeItem("scrollNavPending");
+    } catch (err) {}
+    if (!fromScrollNav) return;
+
+    locked = true;
+    window.scrollTo(0, 0);
+    var releaseTimer = null;
+    function unlock() {
+      if (!locked) return;
+      locked = false;
+      clearTimeout(releaseTimer);
+      window.removeEventListener("wheel", lockHandler, { passive: false });
+      window.removeEventListener("touchmove", lockHandler, { passive: false });
+    }
+    function lockHandler(e) {
+      if (!locked) return;
+      e.preventDefault(); // block native scroll, including momentum
+      window.scrollTo(0, 0); // stay pinned at the top
+      clearTimeout(releaseTimer);
+      releaseTimer = setTimeout(unlock, TOP_LOCK_IDLE_MS); // release once it settles
+    }
+    window.addEventListener("wheel", lockHandler, { passive: false });
+    window.addEventListener("touchmove", lockHandler, { passive: false });
+    setTimeout(unlock, TOP_LOCK_MAX_MS); // hard cap so it always releases
+  })();
 
   // Show the chevron only when the bottom of the page is actually in view (no
   // more normal scrolling left). A bottom sentinel watched by IntersectionObserver
@@ -65,7 +108,7 @@
   window.addEventListener(
     "wheel",
     function (e) {
-      if (navigating) return;
+      if (navigating || locked) return;
 
       var now = e.timeStamp || 0;
 
