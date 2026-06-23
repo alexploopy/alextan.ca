@@ -50,13 +50,14 @@ body {
 }
 
 .sidebar li {
-  margin: 0 0 0.1rem;
+  margin: 0;
 }
 
 .nav-link {
   font-family: var(--serif);
   font-style: italic;
   font-size: 1.05rem;
+  line-height: 1.3;
   color: var(--muted);
   text-decoration: none;
   transition: color 0.2s ease;
@@ -219,7 +220,7 @@ blockquote cite {
     text-align: left;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem 1.1rem;
+    gap: 0.4rem 1.1rem;
   }
 
   .sidebar li {
@@ -307,17 +308,28 @@ blockquote cite {
 
 .photo {
   display: block;
-  text-decoration: none;
-}
-
-.photo img {
-  display: block;
   width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
-  transition: opacity 0.2s ease;
 }
 
-.photo:hover img {
-  opacity: 0.85;
+/* ---- Inline images in prose ---- */
+.prose img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.figure {
+  margin: 1.75rem 0;
+}
+
+.figure img {
+  width: 100%;
+}
+
+.figure figcaption {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-top: 0.4rem;
 }

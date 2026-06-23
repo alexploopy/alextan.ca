@@ -16,3 +16,7 @@ the underlined redirect style inside detail content.
 > <cite>— William Faulkner</cite>
 
 A closing paragraph after the styled blockquote.
+
+![A placeholder photo](/img/photography/photo-1.svg "A captioned placeholder image")
+
+Here is an inline image ![tiny](/img/photography/photo-2.svg) sitting within a sentence.

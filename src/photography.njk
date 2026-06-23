@@ -6,8 +6,6 @@ title: Photography
 <h1 class="page-title">Photography</h1>
 <div class="photo-grid">
   {% for p in photography %}
-  <a class="photo" href="{{ p.src | url }}" target="_blank" rel="noopener">
-    <img src="{{ p.src | url }}" alt="{{ p.alt }}" loading="lazy" />
-  </a>
+  <img class="photo" src="{{ p.src | url }}" alt="{{ p.alt }}" loading="lazy" />
   {% endfor %}
 </div>
