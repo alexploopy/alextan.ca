@@ -1,5 +1,5 @@
 module.exports = {
-  name: "Your Name",
+  name: "Alex Tan",
   tagline: "Personal website",
   nav: [
     { key: "about", label: "about", url: "/" },
