@@ -1,0 +1,13 @@
+---
+layout: base.njk
+active: quotes
+title: Quotes
+---
+<div class="quotes">
+  {% for q in quotes %}
+  <blockquote class="quote">
+    <p>{{ q.text }}</p>
+    <cite>— {{ q.attribution }}</cite>
+  </blockquote>
+  {% endfor %}
+</div>
