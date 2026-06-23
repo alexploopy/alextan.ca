@@ -262,12 +262,18 @@ blockquote cite {
   text-decoration: none;
   line-height: 0;
   animation: chevron-bounce 1.8s ease-in-out infinite;
-  transition: color 0.2s ease;
+  transition: color 0.2s ease, opacity 0.3s ease;
   z-index: 10;
 }
 
 .scroll-indicator:hover {
   color: var(--text);
+}
+
+/* Hidden until the bottom of the page is in view (toggled by scroll-nav.js). */
+.scroll-indicator.is-hidden {
+  opacity: 0;
+  pointer-events: none;
 }
 
 @keyframes chevron-bounce {

@@ -38,6 +38,28 @@
     window.location.assign(url);
   }
 
+  // Show the chevron only when the bottom of the page is actually in view (no
+  // more normal scrolling left). Common pattern: a bottom sentinel watched by
+  // IntersectionObserver (async, no scroll-event thrashing). The chevron
+  // defaults to visible in CSS, so this only HIDES it when away from the bottom
+  // — keeping the no-JS fallback (the chevron is still a working link).
+  var indicator = document.querySelector(".scroll-indicator");
+  if (indicator) {
+    indicator.classList.toggle("is-hidden", !atBottom());
+    if ("IntersectionObserver" in window) {
+      var sentinel = document.createElement("div");
+      sentinel.setAttribute("aria-hidden", "true");
+      sentinel.style.cssText = "width:100%;height:1px;";
+      document.body.appendChild(sentinel);
+      new IntersectionObserver(
+        function (entries) {
+          indicator.classList.toggle("is-hidden", !entries[0].isIntersecting);
+        },
+        { rootMargin: "0px 0px 24px 0px" }
+      ).observe(sentinel);
+    }
+  }
+
   window.addEventListener(
     "wheel",
     function (e) {
