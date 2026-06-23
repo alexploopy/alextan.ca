@@ -1,3 +1,4 @@
+{%- set scrollNav = page.url | scrollNav(collections, active, site.nav) -%}
 <!doctype html>
 <html lang="en">
   <head>
@@ -12,7 +13,10 @@
     />
     <link rel="stylesheet" href="{{ '/css/style.css' | url }}" />
   </head>
-  <body>
+  <body
+    data-scroll-next="{{ scrollNav.next | url if scrollNav.next else '' }}"
+    data-scroll-prev="{{ scrollNav.prev | url if scrollNav.prev else '' }}"
+  >
     <div class="layout">
       <nav class="sidebar">
         <ul>
@@ -29,5 +33,26 @@
       </nav>
       <main class="content">{{ content | safe }}</main>
     </div>
+    {% if scrollNav.next %}
+    <a
+      class="scroll-indicator"
+      href="{{ scrollNav.next | url }}"
+      aria-label="Next page"
+    >
+      <svg
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <polyline points="6 9 12 15 18 9"></polyline>
+      </svg>
+    </a>
+    {% endif %}
   </body>
 </html>
