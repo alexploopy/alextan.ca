@@ -46,6 +46,42 @@ module.exports = function (eleventyConfig) {
     };
   });
 
+  // Standalone Markdown images become <figure> with an optional <figcaption>
+  // (from the image title). Inline images stay plain <img>. No dependency.
+  eleventyConfig.amendLibrary("md", (md) => {
+    md.core.ruler.before("linkify", "image_figures", (state) => {
+      const tokens = state.tokens;
+      for (let i = 1; i < tokens.length - 1; i++) {
+        const inline = tokens[i];
+        const open = tokens[i - 1];
+        const close = tokens[i + 1];
+        if (inline.type !== "inline") continue;
+        if (open.type !== "paragraph_open" || close.type !== "paragraph_close")
+          continue;
+        if (!inline.children || inline.children.length !== 1) continue;
+        const image = inline.children[0];
+        if (image.type !== "image") continue;
+
+        open.type = "figure_open";
+        open.tag = "figure";
+        open.attrSet("class", "figure");
+        close.type = "figure_close";
+        close.tag = "figure";
+
+        const title = image.attrGet("title");
+        if (title) {
+          const Token = state.Token;
+          const capOpen = new Token("figcaption_open", "figcaption", 1);
+          const capText = new Token("text", "", 0);
+          capText.content = title;
+          const capClose = new Token("figcaption_close", "figcaption", -1);
+          inline.children.push(capOpen, capText, capClose);
+          image.attrs = image.attrs.filter((a) => a[0] !== "title");
+        }
+      }
+    });
+  });
+
   return {
     dir: {
       input: "src",
