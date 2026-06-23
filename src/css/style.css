@@ -115,6 +115,17 @@ a {
   color: var(--muted);
 }
 
+/* Becomes interactive only once email.js upgrades it (graceful without JS). */
+.social .email.is-clickable {
+  cursor: pointer;
+}
+
+.social .email.is-clickable:hover {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 /* ---- Shared list (experiences / projects / awards) ---- */
 .entry-list {
   list-style: none;
