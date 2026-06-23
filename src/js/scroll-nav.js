@@ -1,7 +1,6 @@
-// Desktop-only: navigate to the next/prev page on a DELIBERATE overscroll
-// gesture while resting at the bottom/top. The fling that carries you to the
-// edge (and its momentum) is ignored, so a hard scroll never teleports. No-op
-// on touch / coarse-pointer.
+// Desktop-only: navigate to the next/prev page when you overscroll past the
+// bottom/top. Simple accumulator with a short pause at the edge so a super-fast
+// wheel spin doesn't instantly teleport. No-op on touch / coarse-pointer.
 (function () {
   if (!window.matchMedia || !window.matchMedia("(pointer: fine)").matches) {
     return;
@@ -13,17 +12,15 @@
   if (!nextUrl && !prevUrl) return;
 
   var EDGE_PX = 2; // px tolerance for "at the edge"
-  var GESTURE_GAP_MS = 150; // idle gap that starts a new gesture
-  var MAX_STEP = 40; // max px counted per wheel event
-  var THRESHOLD = 80; // accumulated capped px to trigger
-  var NAV_DELAY_MS = 200; // delay before navigating once armed + past threshold
+  var EDGE_PAUSE_MS = 250; // ignore overscroll briefly after reaching the edge
+  var MAX_STEP = 30; // max px counted per wheel event (caps a fast fling)
+  var THRESHOLD = 90; // accumulated capped px needed to navigate
+  var RESET_MS = 300; // idle gap that resets the accumulator
 
   var accum = 0;
   var lastTs = 0;
-  var armed = false;
-  var restingAtEdge = false;
+  var edgeSince = 0;
   var navigating = false;
-  var navTimer = null;
 
   function atBottom() {
     var y = window.scrollY || window.pageYOffset;
@@ -45,7 +42,7 @@
       if (navigating) return;
 
       var now = e.timeStamp || 0;
-      var newGesture = now - lastTs > GESTURE_GAP_MS;
+      if (now - lastTs > RESET_MS) accum = 0;
       lastTs = now;
 
       var down = e.deltaY > 0;
@@ -55,30 +52,20 @@
 
       if (!atEdge || !url) {
         accum = 0;
-        armed = false;
-        restingAtEdge = false;
-        if (navTimer) {
-          clearTimeout(navTimer);
-          navTimer = null;
-        }
+        edgeSince = 0;
         return;
       }
 
-      // A new gesture only counts if we were already resting at this edge.
-      if (newGesture) {
-        armed = restingAtEdge;
+      // Short pause when you first reach the edge: absorbs the fast fling that
+      // carried you here so a hard wheel spin doesn't jump instantly.
+      if (edgeSince === 0) edgeSince = now;
+      if (now - edgeSince < EDGE_PAUSE_MS) {
         accum = 0;
+        return;
       }
-      restingAtEdge = true;
 
-      if (armed) {
-        accum += Math.min(Math.abs(e.deltaY), MAX_STEP);
-        if (accum >= THRESHOLD && !navTimer) {
-          navTimer = setTimeout(function () {
-            go(url);
-          }, NAV_DELAY_MS);
-        }
-      }
+      accum += Math.min(Math.abs(e.deltaY), MAX_STEP);
+      if (accum >= THRESHOLD) go(url);
     },
     { passive: true }
   );
