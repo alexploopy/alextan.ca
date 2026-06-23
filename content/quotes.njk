@@ -3,6 +3,25 @@ layout: base.njk
 active: quotes
 title: Quotes
 ---
+{#
+  ───────────────────────────────────────────────────────────────────────────
+  This list is driven by content/_data/quotes.json. JSON can't hold comments,
+  so the reference shape lives here (it never renders).
+
+  Fields per entry:
+    Required:  text         — the quote body
+               attribution  — rendered as "— attribution"
+
+  Reference shape:
+
+      [
+        {
+          "text": "The quote itself.",
+          "attribution": "Author"
+        }
+      ]
+  ───────────────────────────────────────────────────────────────────────────
+#}
 <div class="quotes">
   {% for q in quotes %}
   <blockquote class="quote">

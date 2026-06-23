@@ -1,8 +1,10 @@
 ---
-title: Goodbye, Procore
-date: 2021-11-21
-description: Why I left a stable job to bet on myself.
-logo: /img/logos/sample.svg
+title: Shopify
+date: 2026-01-01
+dates: 2026 - 2026
+role: Engineering Intern
+location: Toronto, ON
+logo: /img/logos/shopify_logo.jpeg
 ---
 
 This is placeholder detail copy for an experience. Replace it with your own
@@ -18,6 +20,6 @@ the underlined redirect style inside detail content.
 
 A closing paragraph after the styled blockquote.
 
-![A placeholder photo](/img/photography/photo-1.svg "A captioned placeholder image")
+![A placeholder photo](/img/photography/DSC_0029.jpg "A captioned placeholder image")
 
-Here is an inline image ![tiny](/img/photography/photo-2.svg) sitting within a sentence.
+Here is an inline image ![tiny](/img/photography/DSC_0250.jpg) sitting within a sentence.

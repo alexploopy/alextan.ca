@@ -4,3 +4,25 @@ active: awards
 title: Awards
 collection: awards
 ---
+{#
+  ───────────────────────────────────────────────────────────────────────────
+  Awards are Markdown files in content/awards/ — list-only. awards.json sets
+  "permalink": false, so there are no detail pages and the Markdown body is
+  never rendered. To add one, create e.g. content/awards/my-award.md.
+
+  Front-matter fields:
+    Required:  title        — shown in the list
+               date         — YYYY-MM-DD; the list sorts newest-first
+    Optional:  description  — one-line summary shown under the title
+
+  No body needed — awards never render their Markdown body.
+
+  Reference entry (it never renders here; copy it into a new .md file):
+
+      ---
+      title: Hackathon Winner
+      date: 2023-09-10
+      description: First place, regional 24-hour event.
+      ---
+  ───────────────────────────────────────────────────────────────────────────
+#}

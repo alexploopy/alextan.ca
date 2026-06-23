@@ -3,8 +3,21 @@ layout: base.njk
 ---
 <article class="entry">
   <header class="entry-detail-head">
+    {% if active == "experiences" %}
+    {# Experience layout: company / dates (top), role / location (bottom). #}
+    <div class="entry-grid">
+      <h1 class="page-title entry-company">{% if logo %}<img class="entry-logo" src="{{ logo | url }}" alt="" />{% endif %}{{ title }}</h1>
+      <div class="entry-dates">{% if dates %}{{ dates }}{% endif %}</div>
+      <div class="entry-role">{% if role %}{{ role }}{% endif %}</div>
+      <div class="entry-loc">{% if location %}{{ location }}{% endif %}</div>
+    </div>
+    {% else %}
     <h1 class="page-title">{% if logo %}<img class="entry-logo" src="{{ logo | url }}" alt="" />{% endif %}{{ title }}</h1>
-    <span class="entry-date">{{ page.date | readableDate }}</span>
+    <span class="entry-meta">
+      {% if location %}<span class="entry-location">{{ location }}</span>{% endif %}
+      <span class="entry-date">{{ page.date | readableDate }}</span>
+    </span>
+    {% endif %}
   </header>
   <div class="prose">{{ content | safe }}</div>
 </article>

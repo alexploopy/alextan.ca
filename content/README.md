@@ -25,6 +25,7 @@ Create a Markdown file in the section folder:
     title: Goodbye, Procore
     date: 2021-11-21
     description: A one-line summary shown under the title.
+    location: New York City        # optional
     logo: /img/logos/procore.svg   # optional — small icon shown inline before the title
     ---
 
@@ -35,6 +36,18 @@ Create a Markdown file in the section folder:
 the front matter. It renders as a small icon inline before the title (in both the
 list and the detail page). Omit `logo` for no icon. Works for experiences and
 projects.
+
+**Experiences** use a two-column layout — company (`title`) + date range on top,
+`role` + `location` below:
+
+    ---
+    title: Procore             # company name (top-left)
+    role: Software Engineer    # bottom-left
+    location: Carpinteria, CA  # bottom-right
+    dates: 2019 - 2021         # optional free-form date range shown top-right (e.g. "2026 - Present")
+    date: 2019-06-01           # optional ISO date — controls list ordering only (not shown)
+    logo: /img/logos/procore.svg
+    ---
 
     > A blockquote renders as a styled pull-quote.
 

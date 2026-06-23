@@ -1,8 +1,8 @@
 [
-  { "src": "/img/photography/photo-1.svg", "alt": "Placeholder portrait photo" },
-  { "src": "/img/photography/photo-2.svg", "alt": "Placeholder wide landscape photo" },
-  { "src": "/img/photography/photo-3.svg", "alt": "Placeholder square photo" },
-  { "src": "/img/photography/photo-4.svg", "alt": "Placeholder tall portrait photo" },
-  { "src": "/img/photography/photo-5.svg", "alt": "Placeholder landscape photo" },
-  { "src": "/img/photography/photo-6.svg", "alt": "Placeholder square photo" }
+  { "src": "/img/photography/DSC_0029.jpg", "alt": "Photograph" },
+  { "src": "/img/photography/DSC_0205.jpg", "alt": "Photograph" },
+  { "src": "/img/photography/DSC_0250.jpg", "alt": "Photograph" },
+  { "src": "/img/photography/DSC_0351.jpg", "alt": "Photograph" },
+  { "src": "/img/photography/IMG_1823.jpg", "alt": "Photograph" },
+  { "src": "/img/photography/IMG_1865.JPEG", "alt": "Photograph" }
 ]

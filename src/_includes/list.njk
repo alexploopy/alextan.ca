@@ -1,18 +1,34 @@
 ---
 layout: base.njk
 ---
+{% macro entryTitle(item) -%}
+  {%- if item.url -%}
+  <a class="entry-title" href="{{ item.url | url }}">{% if item.data.logo %}<img class="entry-logo" src="{{ item.data.logo | url }}" alt="" />{% endif %}{{ item.data.title }}</a>
+  {%- else -%}
+  <span class="entry-title">{% if item.data.logo %}<img class="entry-logo" src="{{ item.data.logo | url }}" alt="" />{% endif %}{{ item.data.title }}</span>
+  {%- endif -%}
+{%- endmacro %}
 <h1 class="page-title">{{ title }}</h1>
 <ul class="entry-list">
   {% for item in collections[collection] | reverse %}
   <li class="entry-row">
-    <div class="entry-head">
-      {% if item.url %}
-      <a class="entry-title" href="{{ item.url | url }}">{% if item.data.logo %}<img class="entry-logo" src="{{ item.data.logo | url }}" alt="" />{% endif %}{{ item.data.title }}</a>
-      {% else %}
-      <span class="entry-title">{% if item.data.logo %}<img class="entry-logo" src="{{ item.data.logo | url }}" alt="" />{% endif %}{{ item.data.title }}</span>
-      {% endif %}
-      <span class="entry-date">{{ item.date | readableDate }}</span>
+    {% if collection == "experiences" %}
+    {# Experience layout: company / dates (top), role / location (bottom). #}
+    <div class="entry-grid">
+      <div class="entry-company">{{ entryTitle(item) }}</div>
+      <div class="entry-dates">{% if item.data.dates %}{{ item.data.dates }}{% endif %}</div>
+      <div class="entry-role">{% if item.data.role %}{{ item.data.role }}{% endif %}</div>
+      <div class="entry-loc">{% if item.data.location %}{{ item.data.location }}{% endif %}</div>
     </div>
+    {% else %}
+    <div class="entry-head">
+      {{ entryTitle(item) }}
+      <span class="entry-meta">
+        {% if item.data.location %}<span class="entry-location">{{ item.data.location }}</span>{% endif %}
+        <span class="entry-date">{{ item.date | readableDate }}</span>
+      </span>
+    </div>
+    {% endif %}
     {% if item.data.description %}
     <p class="entry-desc">{{ item.data.description }}</p>
     {% endif %}

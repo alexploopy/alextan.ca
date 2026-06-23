@@ -4,3 +4,45 @@ active: experiences
 title: Experiences
 collection: experiences
 ---
+{#
+  ───────────────────────────────────────────────────────────────────────────
+  Experiences are Markdown files in content/experiences/ — this page only
+  lists them. To add one, create e.g. content/experiences/my-experience.md.
+
+  Front-matter fields:
+    Required:  title        — heading + list-link text
+               date         — YYYY-MM-DD; the list sorts newest-first
+    Optional:  description  — one-line summary shown under the title in the list
+
+  Body features (all optional Markdown):
+    • Paragraphs            — render as justified prose on the detail page
+    • Inline links          — [text](https://example.com), underlined-redirect style
+    • Blockquote pull-quote — > line, with an optional <cite>— Attribution</cite>
+    • Standalone image      — alone in its own paragraph; becomes a <figure>, and
+                              an image "title" in quotes becomes its <figcaption>
+    • Inline image          — inside a sentence; stays a plain <img>, no figure
+
+  Each .md file automatically gets its own detail page and joins the
+  scroll-through navigation for this section (newest-first).
+
+  Reference entry (it never renders here; copy it into a new .md file):
+
+      ---
+      title: Goodbye, Procore
+      date: 2021-11-21
+      description: A one-line summary.
+      ---
+
+      A normal paragraph of body copy (Markdown).
+
+      A paragraph with an inline [link](https://example.com).
+
+      > A blockquote becomes a styled pull-quote.
+      >
+      > <cite>— William Faulkner</cite>
+
+      ![alt text](/img/photography/photo-1.svg "Optional caption")
+
+      Here is an inline image ![alt](/img/photography/photo-2.svg) in a sentence.
+  ───────────────────────────────────────────────────────────────────────────
+#}

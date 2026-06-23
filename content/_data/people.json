@@ -1,15 +1,36 @@
 [
   {
-    "name": "Albert Einstein",
-    "url": "https://en.wikipedia.org/wiki/Albert_Einstein"
+    "name": "Toni Kroos",
+    "url": "https://en.wikipedia.org/wiki/Toni_Kroos"
   },
   {
-    "name": "Andy Matuschak",
-    "url": "https://andymatuschak.org/",
-    "links": [{ "label": "twitter", "url": "https://twitter.com/andy_matuschak" }]
+    "name": "Shane Whighton",
+    "url": "https://en.wikipedia.org/wiki/Shane_Wighton",
+    "links": [
+      { "label": "Youtube",
+        "url": "https://www.youtube.com/channel/UCj1VqrHhDte54oLgPG4xpuQ" }
+    ]
   },
   {
-    "name": "Carl Sagan",
-    "url": "https://en.wikipedia.org/wiki/Carl_Sagan"
+    "name": "Benjamin Franklin",
+    "url": "https://en.wikipedia.org/wiki/Benjamin_Franklin"
+  },
+  {
+    "name": "Nikola Tesla",
+    "url": "https://en.wikipedia.org/wiki/Nikola_Tesla"
+  },
+  {
+    "name": "Alan Turing",
+    "url": "https://en.wikipedia.org/wiki/Alan_Turing"
+  },
+  {
+    "name": "Christopher Nolan",
+    "url": "https://en.wikipedia.org/wiki/Christopher_Nolan",
+    "links": [
+      { "label": "IMDB",
+        "url": "https://www.imdb.com/name/nm0634240/Q" }
+    ]
   }
+
+
 ]

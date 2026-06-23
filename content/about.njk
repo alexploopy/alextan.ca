@@ -4,15 +4,32 @@ active: about
 title: Alex Tan
 permalink: /
 ---
-<h1 class="page-title">{{ site.name }}</h1>
+{#
+  ───────────────────────────────────────────────────────────────────────────
+  The About (home) page is hand-written HTML inside .prose below. The heading
+  and the social links are pulled from content/_data/site.js (site.name and
+  site.social) — edit those there, and edit the paragraphs here.
+
+  Supported prose features (it never renders as a comment):
+    • Multiple <p> paragraphs (justified prose).
+    • Inline links: <a href="https://example.com">link text</a> (underlined
+      redirect style).
+
+  Example body:
+      <div class="prose">
+        <p>First paragraph of your introduction.</p>
+        <p>A second paragraph with an inline
+           <a href="https://example.com">link</a>.</p>
+      </div>
+  ───────────────────────────────────────────────────────────────────────────
+#}
+<h1 class="page-title"><img class="title-logo" src="{{ '/img/logos/a-logo-bw-light.svg' | url }}" alt="" />{{ site.name }}</h1>
 <div class="prose">
   <p>
-    I seek to understand the systems that structure our reality. This is
-    placeholder copy — replace it with your own introduction.
+    Hey, I'm Alex! I'm a <a href="https://uwaterloo.ca/software-engineering/"> Software Engineering</a> student at the University of Waterloo minoring in <a href="https://uwaterloo.ca/combinatorics-and-optimization/">Combinatorics and Optimization</a>. I love robots, machine learning and everything in between. Currently based out of New York City.
   </p>
   <p>
-    A second paragraph with an inline <a href="https://example.com">link</a> to
-    show the underlined-redirect style.
+    I play volleyball, basketball, baseball, and soccer. Outside of software and sports, you can find me on Fortnite and <a href="https://op.gg/lol/summoners/na/Alexploopy-NA1?queue_type=SOLORANKED">League of Legends</a>.
   </p>
 </div>
 <hr class="rule" />

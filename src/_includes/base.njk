@@ -13,6 +13,29 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="{{ '/css/style.css' | url }}" />
+
+    {# Preload every other page's HTML so scroll/link navigation is instant (the
+       destination is already cached). rel=prefetch is broadly supported; the
+       speculation rules let Chromium prefetch eagerly too. #}
+    {% for p in collections.all %}{% if p.url and p.url != page.url %}<link rel="prefetch" href="{{ p.url | url }}" />
+    {% endif %}{% endfor %}
+    {# Preload images too (photography + entry logos) so those pages render instantly. #}
+    {% for ph in photography %}<link rel="prefetch" as="image" href="{{ ph.src | url }}" />
+    {% endfor %}
+    {% for item in collections.experiences %}{% if item.data.logo %}<link rel="prefetch" as="image" href="{{ item.data.logo | url }}" />
+    {% endif %}{% endfor %}
+    {% for item in collections.projects %}{% if item.data.logo %}<link rel="prefetch" as="image" href="{{ item.data.logo | url }}" />
+    {% endif %}{% endfor %}
+    <script type="speculationrules">
+      {
+        "prerender": [
+          { "source": "list", "eagerness": "eager", "urls": [{% if scrollNav.next %}"{{ scrollNav.next | url }}"{% endif %}{% if scrollNav.next and scrollNav.prev %}, {% endif %}{% if scrollNav.prev %}"{{ scrollNav.prev | url }}"{% endif %}] }
+        ],
+        "prefetch": [
+          { "source": "document", "where": { "href_matches": "{{ '/' | url }}*" }, "eagerness": "eager" }
+        ]
+      }
+    </script>
   </head>
   <body
     data-scroll-next="{{ scrollNav.next | url if scrollNav.next else '' }}"
