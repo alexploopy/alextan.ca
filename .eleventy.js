@@ -2,6 +2,7 @@ module.exports = function (eleventyConfig) {
   // Copy the CSS folder through to the output verbatim.
   eleventyConfig.addPassthroughCopy("src/css");
   eleventyConfig.addPassthroughCopy("src/js");
+  eleventyConfig.addPassthroughCopy("src/img");
 
   // "2021-11-21" -> "Nov 21, 2021" (force UTC to avoid off-by-one).
   eleventyConfig.addFilter("readableDate", (dateObj) => {
