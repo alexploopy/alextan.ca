@@ -11,8 +11,8 @@ module.exports = {
     { key: "quotes", label: "quotes", url: "/quotes/" },
   ],
   social: [
-    { label: "Twitter", url: "https://twitter.com/yourhandle" },
-    { label: "GitHub", url: "https://github.com/yourhandle" },
-    { label: "LinkedIn", url: "https://linkedin.com/in/yourhandle" },
+    { label: "X", url: "https://x.com/alexploopy" },
+    { label: "GitHub", url: "https://github.com/alexploopy" },
+    { label: "LinkedIn", url: "https://linkedin.com/in/alexploopy" },
   ],
 };
