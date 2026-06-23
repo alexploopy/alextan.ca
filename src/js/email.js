@@ -7,7 +7,8 @@
   if (!el) return;
 
   function reveal() {
-    var addr = el.textContent.trim().replace(/\[dot\]/g, ".").replace(/\[at\]/g, "@");
+    var src = (el.getAttribute("data-email") || el.textContent).trim();
+    var addr = src.replace(/\[dot\]/g, ".").replace(/\[at\]/g, "@");
     window.location.href = "mailto:" + addr;
   }
 
