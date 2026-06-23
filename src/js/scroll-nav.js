@@ -14,9 +14,9 @@
   if (!nextUrl && !prevUrl) return;
 
   var EDGE_PX = 5; // px tolerance for "at the edge"
-  var EDGE_PAUSE_MS = 200; // ignore overscroll briefly after reaching the edge
+  var EDGE_PAUSE_MS = 120; // ignore overscroll briefly after reaching the edge
   var MAX_STEP = 40; // max px counted per wheel event (caps a fast fling)
-  var THRESHOLD = 100; // accumulated capped px needed to navigate
+  var THRESHOLD = 35; // accumulated capped px needed to navigate
   var RESET_MS = 200; // idle gap that resets the accumulator
 
   var accum = 0;
