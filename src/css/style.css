@@ -50,13 +50,14 @@ body {
 }
 
 .sidebar li {
-  margin: 0 0 0.1rem;
+  margin: 0;
 }
 
 .nav-link {
   font-family: var(--serif);
   font-style: italic;
   font-size: 1.05rem;
+  line-height: 1.3;
   color: var(--muted);
   text-decoration: none;
   transition: color 0.2s ease;
@@ -219,7 +220,7 @@ blockquote cite {
     text-align: left;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem 1.1rem;
+    gap: 0.4rem 1.1rem;
   }
 
   .sidebar li {
