@@ -14,9 +14,12 @@
   if (!nextUrl && !prevUrl) return;
 
   var EDGE_PX = 20; // px tolerance for "at the edge"
+  var EDGE_DELAY_MS = 450; // minimum dwell at the edge before a scroll advances
 
   var navigating = false;
   var lethargy = typeof Lethargy !== "undefined" ? new Lethargy() : null;
+  var bottomSince = 0; // when the bottom edge was reached (0 = not at bottom)
+  var topSince = 0; // when the top edge was reached (0 = not at top)
 
   function atBottom() {
     var y = window.scrollY || window.pageYOffset;
@@ -53,10 +56,33 @@
     }
   }
 
+  // Seed the edge timers from page load so a page that opens already at an edge
+  // (e.g. a short page) counts the time you've been there.
+  var startTs = window.performance && performance.now ? performance.now() : 0;
+  if (atBottom()) bottomSince = startTs;
+  if (atTop()) topSince = startTs;
+
   window.addEventListener(
     "wheel",
     function (e) {
       if (navigating) return;
+
+      var now = e.timeStamp || 0;
+
+      // Track when each edge was first reached; reset on leaving it. This is the
+      // minimum-pause mechanism (fullPage.js scrollOverflowEndPrevent.delay): a
+      // scroll-through that reaches the bottom can't advance until EDGE_DELAY_MS
+      // has passed since arriving — you must pause at the end.
+      if (atBottom()) {
+        if (!bottomSince) bottomSince = now;
+      } else {
+        bottomSince = 0;
+      }
+      if (atTop()) {
+        if (!topSince) topSince = now;
+      } else {
+        topSince = 0;
+      }
 
       // Lethargy: 1 = intentional scroll up, -1 = intentional scroll down,
       // false = inertial/momentum (ignored). Fallback to raw direction if the
@@ -70,9 +96,9 @@
         : false;
       if (!dir) return;
 
-      if (dir === -1 && nextUrl && atBottom()) {
+      if (dir === -1 && nextUrl && bottomSince && now - bottomSince >= EDGE_DELAY_MS) {
         go(nextUrl);
-      } else if (dir === 1 && prevUrl && atTop()) {
+      } else if (dir === 1 && prevUrl && topSince && now - topSince >= EDGE_DELAY_MS) {
         go(prevUrl);
       }
     },
