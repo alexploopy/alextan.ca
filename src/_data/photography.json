@@ -1,5 +1,8 @@
 [
-  { "src": "/img/photography/photo-1.svg", "alt": "Placeholder photo one" },
-  { "src": "/img/photography/photo-2.svg", "alt": "Placeholder photo two" },
-  { "src": "/img/photography/photo-3.svg", "alt": "Placeholder photo three" }
+  { "src": "/img/photography/photo-1.svg", "alt": "Placeholder portrait photo" },
+  { "src": "/img/photography/photo-2.svg", "alt": "Placeholder wide landscape photo" },
+  { "src": "/img/photography/photo-3.svg", "alt": "Placeholder square photo" },
+  { "src": "/img/photography/photo-4.svg", "alt": "Placeholder tall portrait photo" },
+  { "src": "/img/photography/photo-5.svg", "alt": "Placeholder landscape photo" },
+  { "src": "/img/photography/photo-6.svg", "alt": "Placeholder square photo" }
 ]
