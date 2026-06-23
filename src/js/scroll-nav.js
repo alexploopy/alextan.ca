@@ -1,8 +1,11 @@
-// Desktop-only: navigate to the next/prev page when you overscroll past the
-// bottom/top. Single accumulator with a short pause at the edge so a fast fling
-// doesn't jump instantly. One shared parameter set — mouse and trackpad respond
-// differently to it (mouse deltas are large and chunky, trackpad deltas small
-// and frequent). No-op on touch / coarse-pointer.
+// Desktop-only: navigate to the next/prev page only on a DELIBERATE scroll made
+// while already resting at the bottom/top — never from the inertia of the fling
+// that carried you there. So on a long page you must scroll to the end, let it
+// stop, then scroll again. This is the lethargy / fullPage.js approach to
+// rejecting momentum scrolling (https://github.com/d4nyll/lethargy,
+// https://github.com/alvarotrigo/fullPage.js/issues/2407): wheel input is split
+// into gestures by idle gaps; the continuous fling+inertia stream that reaches
+// the edge is one gesture that began mid-page, so it never arms. No-op on touch.
 (function () {
   if (!window.matchMedia || !window.matchMedia("(pointer: fine)").matches) {
     return;
@@ -13,15 +16,14 @@
   var prevUrl = body.dataset.scrollPrev || "";
   if (!nextUrl && !prevUrl) return;
 
-  var EDGE_PX = 5; // px tolerance for "at the edge"
-  var EDGE_PAUSE_MS = 120; // ignore overscroll briefly after reaching the edge
+  var EDGE_PX = 20; // px tolerance for "at the edge"
+  var IDLE_GAP_MS = 150; // gap with no wheel events => a new, deliberate gesture
   var MAX_STEP = 40; // max px counted per wheel event (caps a fast fling)
   var THRESHOLD = 35; // accumulated capped px needed to navigate
-  var RESET_MS = 200; // idle gap that resets the accumulator
 
   var accum = 0;
   var lastTs = 0;
-  var edgeSince = 0;
+  var armed = false;
   var navigating = false;
 
   function atBottom() {
@@ -66,7 +68,7 @@
       if (navigating) return;
 
       var now = e.timeStamp || 0;
-      if (now - lastTs > RESET_MS) accum = 0;
+      var newGesture = now - lastTs > IDLE_GAP_MS;
       lastTs = now;
 
       var down = e.deltaY > 0;
@@ -74,22 +76,26 @@
       var url = down ? nextUrl : up ? prevUrl : "";
       var atEdge = (down && nextUrl && atBottom()) || (up && prevUrl && atTop());
 
+      // Not at the relevant edge yet (still normal content scrolling): disarm.
+      // This also disarms the fling on its way down, so when it reaches the edge
+      // mid-stream (no idle gap) it stays unarmed and cannot pass through.
       if (!atEdge || !url) {
         accum = 0;
-        edgeSince = 0;
+        armed = false;
         return;
       }
 
-      // Short pause when you first reach the edge: absorbs the fling (or trackpad
-      // inertia) that carried you here so it doesn't jump instantly.
-      if (edgeSince === 0) edgeSince = now;
-      if (now - edgeSince < EDGE_PAUSE_MS) {
+      // Arm only when a fresh gesture STARTS while already at the edge — i.e. the
+      // page has come to rest at the end and you scroll again on purpose.
+      if (newGesture) {
+        armed = true;
         accum = 0;
-        return;
       }
 
-      accum += Math.min(Math.abs(e.deltaY), MAX_STEP);
-      if (accum >= THRESHOLD) go(url);
+      if (armed) {
+        accum += Math.min(Math.abs(e.deltaY), MAX_STEP);
+        if (accum >= THRESHOLD) go(url);
+      }
     },
     { passive: true }
   );
