@@ -1,0 +1,21 @@
+---
+layout: base.njk
+---
+<h1 class="page-title">{{ title }}</h1>
+<ul class="entry-list">
+  {% for item in collections[collection] | reverse %}
+  <li class="entry-row">
+    <div class="entry-head">
+      {% if item.url %}
+      <a class="entry-title" href="{{ item.url | url }}">{{ item.data.title }}</a>
+      {% else %}
+      <span class="entry-title">{{ item.data.title }}</span>
+      {% endif %}
+      <span class="entry-date">{{ item.date | readableDate }}</span>
+    </div>
+    {% if item.data.description %}
+    <p class="entry-desc">{{ item.data.description }}</p>
+    {% endif %}
+  </li>
+  {% endfor %}
+</ul>
