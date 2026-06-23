@@ -1,8 +1,10 @@
 module.exports = function (eleventyConfig) {
-  // Copy the CSS folder through to the output verbatim.
-  eleventyConfig.addPassthroughCopy("src/css");
-  eleventyConfig.addPassthroughCopy("src/js");
-  eleventyConfig.addPassthroughCopy("src/img");
+  // Static assets / machinery live outside the content dir; map them to clean
+  // output paths. Photography images live in content/ but are served from /img.
+  eleventyConfig.addPassthroughCopy({ "src/css": "css" });
+  eleventyConfig.addPassthroughCopy({ "src/js": "js" });
+  eleventyConfig.addPassthroughCopy({ "src/img": "img" });
+  eleventyConfig.addPassthroughCopy({ "content/photography": "img/photography" });
 
   // "2021-11-21" -> "Nov 21, 2021" (force UTC to avoid off-by-one).
   eleventyConfig.addFilter("readableDate", (dateObj) => {
@@ -84,8 +86,8 @@ module.exports = function (eleventyConfig) {
 
   return {
     dir: {
-      input: "src",
-      includes: "_includes",
+      input: "content",
+      includes: "../src/_includes",
       data: "_data",
       output: "_site",
     },
