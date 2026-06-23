@@ -1,11 +1,7 @@
-// Desktop-only: navigate to the next/prev page only on a DELIBERATE scroll made
-// while already resting at the bottom/top — never from the inertia of the fling
-// that carried you there. So on a long page you must scroll to the end, let it
-// stop, then scroll again. This is the lethargy / fullPage.js approach to
-// rejecting momentum scrolling (https://github.com/d4nyll/lethargy,
-// https://github.com/alvarotrigo/fullPage.js/issues/2407): wheel input is split
-// into gestures by idle gaps; the continuous fling+inertia stream that reaches
-// the edge is one gesture that began mid-page, so it never arms. No-op on touch.
+// Desktop-only: navigate to the next/prev page when you overscroll past the
+// bottom/top. Simple accumulator — while resting at an edge, scrolling adds up
+// until it passes a threshold, then navigates. Works the same for mouse wheel
+// and trackpad. No-op on touch / coarse-pointer.
 (function () {
   if (!window.matchMedia || !window.matchMedia("(pointer: fine)").matches) {
     return;
@@ -17,13 +13,11 @@
   if (!nextUrl && !prevUrl) return;
 
   var EDGE_PX = 20; // px tolerance for "at the edge"
-  var IDLE_GAP_MS = 350; // gap with no wheel events => a new, deliberate gesture
-  var MAX_STEP = 40; // max px counted per wheel event (caps a fast fling)
-  var THRESHOLD = 35; // accumulated capped px needed to navigate
+  var THRESHOLD = 60; // accumulated overscroll px needed to navigate
+  var RESET_MS = 200; // idle gap that resets the accumulator
 
   var accum = 0;
   var lastTs = 0;
-  var armed = false;
   var navigating = false;
 
   function atBottom() {
@@ -41,10 +35,9 @@
   }
 
   // Show the chevron only when the bottom of the page is actually in view (no
-  // more normal scrolling left). Common pattern: a bottom sentinel watched by
-  // IntersectionObserver (async, no scroll-event thrashing). The chevron
-  // defaults to visible in CSS, so this only HIDES it when away from the bottom
-  // — keeping the no-JS fallback (the chevron is still a working link).
+  // more normal scrolling left). A bottom sentinel watched by IntersectionObserver
+  // (async, no scroll-event thrashing). The chevron defaults to visible in CSS,
+  // so this only HIDES it away from the bottom — keeping the no-JS link working.
   var indicator = document.querySelector(".scroll-indicator");
   if (indicator) {
     indicator.classList.toggle("is-hidden", !atBottom());
@@ -68,7 +61,7 @@
       if (navigating) return;
 
       var now = e.timeStamp || 0;
-      var newGesture = now - lastTs > IDLE_GAP_MS;
+      if (now - lastTs > RESET_MS) accum = 0;
       lastTs = now;
 
       var down = e.deltaY > 0;
@@ -76,26 +69,13 @@
       var url = down ? nextUrl : up ? prevUrl : "";
       var atEdge = (down && nextUrl && atBottom()) || (up && prevUrl && atTop());
 
-      // Not at the relevant edge yet (still normal content scrolling): disarm.
-      // This also disarms the fling on its way down, so when it reaches the edge
-      // mid-stream (no idle gap) it stays unarmed and cannot pass through.
       if (!atEdge || !url) {
         accum = 0;
-        armed = false;
         return;
       }
 
-      // Arm only when a fresh gesture STARTS while already at the edge — i.e. the
-      // page has come to rest at the end and you scroll again on purpose.
-      if (newGesture) {
-        armed = true;
-        accum = 0;
-      }
-
-      if (armed) {
-        accum += Math.min(Math.abs(e.deltaY), MAX_STEP);
-        if (accum >= THRESHOLD) go(url);
-      }
+      accum += Math.abs(e.deltaY);
+      if (accum >= THRESHOLD) go(url);
     },
     { passive: true }
   );
