@@ -6,6 +6,9 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/img": "img" });
   eleventyConfig.addPassthroughCopy({ "content/photography": "img/photography" });
 
+  // The content authoring guide is documentation, not a page.
+  eleventyConfig.ignores.add("content/README.md");
+
   // "2021-11-21" -> "Nov 21, 2021" (force UTC to avoid off-by-one).
   eleventyConfig.addFilter("readableDate", (dateObj) => {
     return new Date(dateObj).toLocaleDateString("en-US", {
