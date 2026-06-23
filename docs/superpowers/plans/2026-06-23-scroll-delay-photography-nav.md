@@ -317,7 +317,7 @@ Then:
 test -f _site/photography/index.html \
   && grep -q 'class="photo-grid"' _site/photography/index.html \
   && grep -q '<img src="/img/photography/photo-1.svg"' _site/photography/index.html \
-  && grep -q 'class="photo-grid"' _site/css/style.css \
+  && grep -q '\.photo-grid' _site/css/style.css \
   && echo PAGE_OK
 ```
 Expected: prints `PAGE_OK`.
