@@ -1,10 +1,10 @@
-// Navigate to the next/prev page on a deliberate gesture at the bottom/top:
-//   - Mouse wheel (desktop): Lethargy tells a real scroll from an inertial tail,
-//     plus a minimum dwell at the edge, so one scroll = one page.
-//   - Touch (mobile): a swipe that BEGINS at the edge (a deliberate extra swipe,
-//     not the scroll that brought you there) past a distance threshold.
-// Both paths share go()/navigate(), the edge tests, the on-load momentum lock,
-// and the chevron visibility. Inert on devices that don't emit the given input.
+// Navigate to the next/prev page on a deliberate mouse-wheel gesture at the
+// bottom/top edge: Lethargy tells a real scroll from an inertial tail, plus a
+// minimum dwell at the edge, so one scroll = one page.
+// This gesture nav is DESKTOP-ONLY: it's gated off on mobile — a touch device
+// OR a viewport <= 640px wide (see isMobile). There the chevron at the bottom
+// still works as a plain tap/click link to the next page; only the gesture is
+// disabled. Also inert anywhere no wheel fires.
 (function () {
   var body = document.body;
   var nextUrl = body.dataset.scrollNext || "";
@@ -15,7 +15,6 @@
   var EDGE_DELAY_MS = 200; // minimum dwell at the edge before a wheel scroll advances
   var TOP_LOCK_IDLE_MS = 50; // release the on-load lock this long after input stops
   var TOP_LOCK_MAX_MS = 1500; // hard cap on the on-load lock
-  var TOUCH_THRESHOLD = 50; // px of swipe past the edge to advance (mobile)
 
   var navigating = false;
   var lethargy = typeof Lethargy !== "undefined" ? new Lethargy() : null;
@@ -29,6 +28,17 @@
   }
   function atTop() {
     return (window.scrollY || window.pageYOffset) <= EDGE_PX;
+  }
+
+  // "Mobile" = a coarse/touch pointer OR a phone-width viewport (matching the
+  // 640px breakpoint the CSS uses for its mobile layout). The scroll-to-navigate
+  // gesture is disabled there.
+  function isMobile() {
+    var mm = window.matchMedia;
+    var coarse = !!(mm && mm("(pointer: coarse)").matches);
+    var narrow = !!(mm && mm("(max-width: 640px)").matches);
+    var touch = "ontouchstart" in window || (navigator.maxTouchPoints || 0) > 0;
+    return coarse || narrow || touch;
   }
 
   function go(url) {
@@ -105,6 +115,11 @@
     }
   }
 
+  // From here down is the scroll-to-navigate gesture itself. It's desktop-only:
+  // gated off on mobile (touch device or narrow viewport). The chevron above
+  // stays a working tap link, so mobile keeps a way forward — just not a gesture.
+  if (isMobile()) return;
+
   // ---- Desktop: mouse wheel ----
   // Seed the edge timers from page load so a page that opens already at an edge
   // (e.g. a short page) counts the time you've been there.
@@ -147,43 +162,6 @@
       if (dir === -1 && bottomSince && now - bottomSince >= EDGE_DELAY_MS) {
         navigate(-1);
       } else if (dir === 1 && topSince && now - topSince >= EDGE_DELAY_MS) {
-        navigate(1);
-      }
-    },
-    { passive: true }
-  );
-
-  // ---- Mobile: touch swipe ----
-  // Act on touchend (best practice — never on touchstart) with a distance
-  // threshold. The swipe must BEGIN at the edge so the scroll that brought you to
-  // the bottom doesn't itself advance — you lift and swipe again, deliberately.
-  var touchStartY = 0;
-  var swipeFromBottom = false;
-  var swipeFromTop = false;
-
-  window.addEventListener(
-    "touchstart",
-    function (e) {
-      var t = e.touches && e.touches[0];
-      if (!t) return;
-      touchStartY = t.clientY;
-      swipeFromBottom = atBottom();
-      swipeFromTop = atTop();
-    },
-    { passive: true }
-  );
-
-  window.addEventListener(
-    "touchend",
-    function (e) {
-      if (navigating || locked) return;
-      var t = e.changedTouches && e.changedTouches[0];
-      if (!t) return;
-      var dy = touchStartY - t.clientY; // swipe up = positive
-
-      if (dy >= TOUCH_THRESHOLD && swipeFromBottom && atBottom()) {
-        navigate(-1);
-      } else if (dy <= -TOUCH_THRESHOLD && swipeFromTop && atTop()) {
         navigate(1);
       }
     },
