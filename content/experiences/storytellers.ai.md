@@ -13,5 +13,3 @@ Storytellers.ai is composed of engineers from Google DeepMind, Bloomberg, Meta, 
 At Storytellers.ai I worked on the core agent, developing [agentic data context patents](https://www.fmeasure.com/patent/?patent_id=12111797) and [database processing patents](https://www.fmeasure.com/patent/?patent_id=11961005). I also built an SQL parsing engine and a custom query graphing algorithm amongst other really technically challenging projects.
 
 I enjoyed being able to do super technical algorithms work, and also met a cool coworker.
-
-![](/img/experiences/storytellers.ai/storytellers_ai_1.webp "Left to Right: [Andrew](https://x.com/AndrewD51272) (my coworker), [@jhtstreams](https://www.instagram.com/jhtstreams/) (a Waterloo micro-influencer), me")
