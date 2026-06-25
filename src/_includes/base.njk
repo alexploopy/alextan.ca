@@ -7,7 +7,7 @@
     {# Browser-tab title is always the site owner's name — it never changes per
        page (visible page headings still use each page's own `title`). #}
     <title>{{ site.name }}</title>
-    <link rel="icon" href="{{ '/img/favicon.svg' | url }}" type="image/svg+xml" />
+    <link rel="icon" href="{{ '/favicon.ico' | url }}" type="image/x-icon" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -18,9 +18,17 @@
 
     {# Preload every other page's HTML so scroll/link navigation is instant (the
        destination is already cached). rel=prefetch is broadly supported; the
-       speculation rules let Chromium prefetch eagerly too. #}
-    {% for p in collections.all %}{% if p.url and p.url != page.url %}<link rel="prefetch" href="{{ p.url | url }}" />
-    {% endif %}{% endfor %}
+       speculation rules let Chromium prefetch eagerly too.
+
+       Emitted in deterministic site order: each nav page (site.nav order),
+       then that section's detail pages in the same display order the list page
+       uses (via the `order` filter). This deliberately avoids iterating
+       collections.all, whose default date sort falls back to each file's
+       creation time when no `date` is set — making the output depend on
+       filesystem timestamps and differ between machines (e.g. local vs CI). #}
+    {% for item in site.nav %}{% if item.url and item.url != page.url %}<link rel="prefetch" href="{{ item.url | url }}" />
+    {% endif %}{% if collections[item.key] %}{% for p in collections[item.key] | order(item.key, projectOrder) %}{% if p.url and p.url != page.url %}<link rel="prefetch" href="{{ p.url | url }}" />
+    {% endif %}{% endfor %}{% endif %}{% endfor %}
     {# Image preloading is intentionally omitted: the eleventyImageTransformPlugin
        rewrites <img> to hashed <picture> variants whose URLs aren't known at
        template render time, so preloading the original paths would just fetch
