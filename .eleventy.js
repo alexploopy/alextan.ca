@@ -55,6 +55,11 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/js": "js" });
   eleventyConfig.addPassthroughCopy({ "src/img": "img" });
   eleventyConfig.addPassthroughCopy({ "content/img": "img" });
+  // Serve the root favicon.ico at the site root (/favicon.ico). Browsers and SEO
+  // crawlers auto-request this exact path, so it must 200 from the build output
+  // (the source .ico lives in the project root, outside content/, so without this
+  // passthrough it never reaches _site/).
+  eleventyConfig.addPassthroughCopy({ "favicon.ico": "favicon.ico" });
 
   // The content authoring guide is documentation, not a page.
   eleventyConfig.ignores.add("content/README.md");
