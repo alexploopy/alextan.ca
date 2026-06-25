@@ -1,0 +1,19 @@
+---
+layout: base.njk
+title: Alex Tan
+permalink: /404.html
+eleventyExcludeFromCollections: true
+---
+{#
+  ───────────────────────────────────────────────────────────────────────────
+  404 page. GitHub Pages serves this file (output as /404.html) automatically
+  for any not-found path on the origin — it's the only customizable error page
+  on a static Pages site. Excluded from collections so it stays out of the
+  prefetch list and scroll navigation.
+  ───────────────────────────────────────────────────────────────────────────
+#}
+<h1 class="page-title">Page not found</h1>
+<div class="prose">
+  <p>Error 404 — this page doesn't exist or may have moved.</p>
+  <p><a href="{{ '/' | url }}">Back to home</a></p>
+</div>
