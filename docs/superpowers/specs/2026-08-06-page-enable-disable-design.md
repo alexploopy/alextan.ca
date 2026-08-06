@@ -70,31 +70,39 @@ nothing advertises the URL and scroll navigation skips it.
 
 ### Asset pruning — `eleventy.after`
 
-`content/img` is passthrough-copied wholesale, so suppressing HTML alone leaves images
-behind. After the build:
+**Guarantee: only referenced images are fetchable.**
 
-1. Collect `/img/...` paths belonging to disabled content — the `logo:` front-matter
-   field plus any `/img/` reference in the body.
-2. Read the built HTML/CSS/JS to see what is actually in use.
-3. Delete only candidates that appear nowhere in step 2.
+`content/img` is passthrough-copied wholesale, so the output otherwise ships every source
+image whether or not a page uses one. The passthrough can't simply be dropped — the
+transform resolves absolute `<img src="/img/...">` against those on-disk paths. So the
+build copies everything, then deletes whatever the finished site never points at:
 
-The intersection check is the safety property: a logo shared between a disabled entry and
-a live one survives because it is still referenced. Matching also tests the basename, so
-an original whose hashed variant is referenced is not removed.
+1. Read the built HTML/CSS/JS to collect every referenced URL.
+2. Delete every file under `_site/img/` whose exact URL appears nowhere.
+3. Remove directories left empty, so no scaffolding hints at what was there.
 
-Rejected the broader alternative of deleting every unreferenced file under `_site/img/`.
-Because the image transform rewrites `<img>` to hashed variants, the originals often
-appear nowhere in the HTML, so that sweep would delete live assets — including SVGs and
-anything referenced only from CSS.
+This subsumes disabled-page pruning — a disabled page's images are unreferenced by
+definition — so no separate tracking of disabled assets is needed.
+
+In practice it removes **every original**, because the transform rewrites `<img>` to
+content-hashed variants (`/img/B9iGjb2S_p-400.webp`) whose names don't resemble the source
+file. The site runs entirely off variants; the originals were pure dead weight. Source
+files on disk are untouched.
+
+Matching is on the exact URL, deliberately. An earlier basename-matching version kept
+files that an unrelated reference happened to mention — `/img/favicon.svg` survived
+because `/favicon.ico` is linked — which inverts the guarantee.
 
 ## Verification
 
 | Check | Result |
 | --- | --- |
 | `/quotes/`, `/experiences/endex/` built | absent |
-| Endex assets in output | 2 pruned (`endexai_logo.webp`, `endex_1.webp`) |
 | Broken asset references after pruning | 0 of 233 checked |
-| Cascade (disable `experiences`) | list + 4 detail pages gone, 9 assets pruned |
+| Unreferenced files left under `_site/img/` | 0 of 98 remaining |
+| Images pruned from output | 35 |
+| Empty directories left behind | 0 |
+| Cascade (disable `experiences`) | list + 4 detail pages gone, assets pruned |
 | Re-enable (delete one word) | page and nav link return, 6 quotes render |
 | `endex`/`quotes` strings in output | none (dead `.quotes` CSS rules aside) |
 
@@ -105,10 +113,11 @@ GitHub even when the site does not build them. This mechanism governs what `alex
 serves, not what github.com shows. Content that is sensitive rather than merely
 unpublished must be deleted from the repo and its history.
 
-**Unreferenced assets are out of scope.** Four logos ship today that belong to no page at
-all (`hrt_logo.webp`, `jane_street_logo.webp`, `openai_logo.webp`, `stripe_logo.webp`,
-added in `f4fe755`). The prune is scoped to disabled pages' assets, so it correctly leaves
-them alone. Removing never-referenced files is a separate decision.
+**Never-referenced assets are now covered too.** Four logos previously shipped that belong
+to no page at all (`hrt_logo.webp`, `jane_street_logo.webp`, `openai_logo.webp`,
+`stripe_logo.webp`, added in `f4fe755`). The sweep removes them along with every other
+unreferenced file. They remain in the repo — only the published output is pruned.
 
-**Empty directories remain** under `_site/img/` after pruning. GitHub Pages neither serves
-nor lists them, so this is cosmetic.
+**Adding an image is not enough to publish it.** A file under `content/img/` only reaches
+the output once a page references it. This is the intended trade of the guarantee, but it
+will surprise anyone who drops in an image and expects the URL to work.

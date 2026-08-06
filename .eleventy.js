@@ -2,7 +2,6 @@ const { eleventyImageTransformPlugin } = require("@11ty/eleventy-img");
 const fs = require("fs");
 const path = require("path");
 const img = require("./image.config.js");
-const { disabledAssets } = require("./lib/disabled.js");
 
 // Read a JSON file relative to this config, fresh each call (so `--serve`
 // picks up edits), returning `fallback` if it's missing or invalid.
@@ -72,37 +71,57 @@ module.exports = function (eleventyConfig) {
     (nav || []).filter((entry) => entry.enabled !== false)
   );
 
-  // content/img is copied wholesale, so a disabled page's images would still
-  // ship and stay fetchable at a guessable URL even though its HTML is gone.
-  // Sweep those up once the build has written everything, but only when nothing
-  // still on the site references them (a logo shared with a live entry stays).
+  // Only referenced images should be fetchable.
+  //
+  // content/img is copied wholesale, so the output otherwise ships every source
+  // image whether or not a page uses one — including the images of pages that
+  // are disabled, which stay live at guessable URLs even though their HTML is
+  // gone. The passthrough is still required: the transform resolves absolute
+  // <img src="/img/..."> against those on-disk paths.
+  //
+  // So let the build copy everything, then delete whatever the finished site
+  // never points at. In practice that removes every original, because the
+  // transform rewrites <img> to content-hashed variants (/img/B9iGjb2S_p-400.webp)
+  // whose names don't resemble the source file — the originals are pure
+  // dead weight. Sources on disk are untouched; this only prunes the output.
+  //
+  // Matching is on the exact URL. A looser basename match would keep files an
+  // unrelated reference happens to mention (/img/favicon.svg surviving because
+  // /favicon.ico is linked), which is the opposite of the guarantee we want.
   eleventyConfig.on("eleventy.after", ({ dir }) => {
-    const candidates = disabledAssets(require("./content/_data/site.js"));
-    if (!candidates.length) return;
+    const imgDir = path.join(dir.output, "img");
+    if (!fs.existsSync(imgDir)) return;
 
-    const html = [];
-    const walk = (d) => {
-      for (const item of fs.readdirSync(d, { withFileTypes: true })) {
+    const files = (d) =>
+      fs.readdirSync(d, { withFileTypes: true }).flatMap((item) => {
         const full = path.join(d, item.name);
-        if (item.isDirectory()) walk(full);
-        else if (/\.(html|css|js)$/.test(item.name)) html.push(fs.readFileSync(full, "utf8"));
-      }
-    };
-    walk(dir.output);
-    const published = html.join("\n");
+        return item.isDirectory() ? files(full) : [full];
+      });
 
-    for (const asset of candidates) {
-      // The image transform emits hashed variants, so match on the basename to
-      // catch a still-referenced original under any generated filename.
-      const base = path.basename(asset, path.extname(asset));
-      if (published.includes(asset) || published.includes(base)) continue;
+    // What the finished site actually references.
+    const published = files(dir.output)
+      .filter((f) => /\.(html|css|js)$/.test(f))
+      .map((f) => fs.readFileSync(f, "utf8"))
+      .join("\n");
 
-      const onDisk = path.join(dir.output, asset.replace(/^\//, ""));
-      if (fs.existsSync(onDisk)) {
-        fs.rmSync(onDisk);
-        console.log(`[11ty] Pruned asset of disabled page: ${asset}`);
-      }
+    let pruned = 0;
+    for (const file of files(imgDir)) {
+      const url = "/" + path.relative(dir.output, file).split(path.sep).join("/");
+      if (published.includes(url)) continue;
+      fs.rmSync(file);
+      pruned++;
     }
+
+    // Leave no empty scaffolding behind hinting at what used to be there.
+    const prune = (d) => {
+      for (const item of fs.readdirSync(d, { withFileTypes: true })) {
+        if (item.isDirectory()) prune(path.join(d, item.name));
+      }
+      if (!fs.readdirSync(d).length) fs.rmdirSync(d);
+    };
+    prune(imgDir);
+
+    if (pruned) console.log(`[11ty] Pruned ${pruned} unreferenced image(s) from the output`);
   });
 
   // "2021-11-21" -> "Nov 21, 2021" (force UTC to avoid off-by-one).
