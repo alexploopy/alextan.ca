@@ -34,6 +34,6 @@ permalink: /
 </div>
 <hr class="rule" />
 <p class="social">
-  {% for s in site.social %}<a href="{{ s.url }}">{{ s.label }}</a
-  >&nbsp;&nbsp;&nbsp;{% endfor %}<span class="email" data-email="alex[dot]tan[at]uwaterloo[dot]ca">Email</span>
+  {% for s in site.social %}{% if not loop.first %}&nbsp;&nbsp;&nbsp;{% endif %}<a href="{{ s.url }}">{{ s.label }}</a
+  >{% endfor %}
 </p>

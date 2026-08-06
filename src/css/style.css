@@ -108,21 +108,6 @@ a {
   font-size: 0.9rem;
 }
 
-/* Email shown verbatim (e.g. alex[dot]tan[at]...) as plain text to deter
-   scrapers — intentionally not a mailto link. */
-/* "Email" label — looks like the other contact links; email.js makes it open a
-   mailto on click (the real address is never in the source). */
-.social .email {
-  font-size: 0.9rem;
-  color: var(--text);
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.social .email.is-clickable {
-  cursor: pointer;
-}
-
 /* ---- Shared list (experiences / projects / awards) ---- */
 .entry-list {
   list-style: none;
