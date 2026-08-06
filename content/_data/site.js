@@ -39,7 +39,6 @@ module.exports = {
     { key: "awards", label: "awards", url: "/awards/" },
     { key: "people", label: "people", url: "/people/" },
     { key: "photography", label: "photography", url: "/photography/" },
-    { key: "quotes", label: "quotes", url: "/quotes/" },
   ],
   social: [
     { label: "X", url: "https://x.com/alexploopy" },
