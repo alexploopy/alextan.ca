@@ -48,3 +48,10 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+        with:
+          # The action polls and gives up after 10 minutes by default. Pages has
+          # been finishing deployments *after* that cutoff — f61dc5c went live
+          # despite all three of its attempts being recorded as failures — so the
+          # default turns a slow success into a red build. 30 minutes lets a late
+          # deployment be reported as what it is.
+          timeout: 1800000
