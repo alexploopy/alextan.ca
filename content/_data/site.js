@@ -15,6 +15,16 @@
                             label — link text
                             url   — link target
 
+    Optional:  enabled  — set `enabled: false` on a nav entry to take that
+                          section off the site: the page isn't built (the URL
+                          404s), it leaves the sidebar, prefetch hints and
+                          scroll order, its detail pages go too, and any images
+                          only it used are pruned from the output. Omit to keep
+                          the section live. The entry stays here either way, so
+                          re-enabling is deleting one word. A single entry can
+                          also be switched off with `enabled: false` in its own
+                          front matter — see content/content.11tydata.js.
+
   Reference shape:
 
     module.exports = {
@@ -39,6 +49,7 @@ module.exports = {
     { key: "awards", label: "awards", url: "/awards/" },
     { key: "people", label: "people", url: "/people/" },
     { key: "photography", label: "photography", url: "/photography/" },
+    { key: "quotes", label: "quotes", url: "/quotes/", enabled: false },
   ],
   social: [
     { label: "X", url: "https://x.com/alexploopy" },

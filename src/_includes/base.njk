@@ -1,4 +1,5 @@
-{%- set scrollNav = page.url | scrollNav(collections, active, site.nav, projectOrder) -%}
+{%- set navItems = site.nav | enabledOnly -%}
+{%- set scrollNav = page.url | scrollNav(collections, active, navItems, projectOrder) -%}
 <!doctype html>
 <html lang="en">
   <head>
@@ -26,7 +27,7 @@
        collections.all, whose default date sort falls back to each file's
        creation time when no `date` is set — making the output depend on
        filesystem timestamps and differ between machines (e.g. local vs CI). #}
-    {% for item in site.nav %}{% if item.url and item.url != page.url %}<link rel="prefetch" href="{{ item.url | url }}" />
+    {% for item in navItems %}{% if item.url and item.url != page.url %}<link rel="prefetch" href="{{ item.url | url }}" />
     {% endif %}{% if collections[item.key] %}{% for p in collections[item.key] | order(item.key, projectOrder) %}{% if p.url and p.url != page.url %}<link rel="prefetch" href="{{ p.url | url }}" />
     {% endif %}{% endfor %}{% endif %}{% endfor %}
     {# Image preloading is intentionally omitted: the eleventyImageTransformPlugin
@@ -52,7 +53,7 @@
     <div class="layout">
       <nav class="sidebar">
         <ul>
-          {% for item in site.nav %}
+          {% for item in navItems %}
           <li>
             <a
               href="{{ item.url | url }}"

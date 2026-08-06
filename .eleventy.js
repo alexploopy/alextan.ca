@@ -2,6 +2,7 @@ const { eleventyImageTransformPlugin } = require("@11ty/eleventy-img");
 const fs = require("fs");
 const path = require("path");
 const img = require("./image.config.js");
+const { disabledAssets } = require("./lib/disabled.js");
 
 // Read a JSON file relative to this config, fresh each call (so `--serve`
 // picks up edits), returning `fallback` if it's missing or invalid.
@@ -63,6 +64,46 @@ module.exports = function (eleventyConfig) {
 
   // The content authoring guide is documentation, not a page.
   eleventyConfig.ignores.add("content/README.md");
+
+  // Drop disabled sections from the sidebar, the prefetch hints, and the scroll
+  // order. site.nav deliberately keeps the full list (label, url, position) so
+  // re-enabling is a one-word edit — this filter is what hides them.
+  eleventyConfig.addFilter("enabledOnly", (nav) =>
+    (nav || []).filter((entry) => entry.enabled !== false)
+  );
+
+  // content/img is copied wholesale, so a disabled page's images would still
+  // ship and stay fetchable at a guessable URL even though its HTML is gone.
+  // Sweep those up once the build has written everything, but only when nothing
+  // still on the site references them (a logo shared with a live entry stays).
+  eleventyConfig.on("eleventy.after", ({ dir }) => {
+    const candidates = disabledAssets(require("./content/_data/site.js"));
+    if (!candidates.length) return;
+
+    const html = [];
+    const walk = (d) => {
+      for (const item of fs.readdirSync(d, { withFileTypes: true })) {
+        const full = path.join(d, item.name);
+        if (item.isDirectory()) walk(full);
+        else if (/\.(html|css|js)$/.test(item.name)) html.push(fs.readFileSync(full, "utf8"));
+      }
+    };
+    walk(dir.output);
+    const published = html.join("\n");
+
+    for (const asset of candidates) {
+      // The image transform emits hashed variants, so match on the basename to
+      // catch a still-referenced original under any generated filename.
+      const base = path.basename(asset, path.extname(asset));
+      if (published.includes(asset) || published.includes(base)) continue;
+
+      const onDisk = path.join(dir.output, asset.replace(/^\//, ""));
+      if (fs.existsSync(onDisk)) {
+        fs.rmSync(onDisk);
+        console.log(`[11ty] Pruned asset of disabled page: ${asset}`);
+      }
+    }
+  });
 
   // "2021-11-21" -> "Nov 21, 2021" (force UTC to avoid off-by-one).
   eleventyConfig.addFilter("readableDate", (dateObj) => {
