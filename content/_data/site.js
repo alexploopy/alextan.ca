@@ -47,7 +47,7 @@ module.exports = {
     { key: "experiences", label: "experiences", url: "/experiences/" },
     { key: "projects", label: "projects", url: "/projects/" },
     { key: "awards", label: "awards", url: "/awards/" },
-    { key: "people", label: "people", url: "/people/" },
+    { key: "people", label: "people", url: "/people/", enabled: false },
     { key: "photography", label: "photography", url: "/photography/" },
     { key: "quotes", label: "quotes", url: "/quotes/", enabled: false },
   ],
