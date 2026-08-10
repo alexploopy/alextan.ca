@@ -5,5 +5,6 @@ dates: 2026
 role: Incoming Software Engineering Intern
 location: Seattle, WA
 logo: /img/experiences/logos/amazon_logo.webp
-website: https://www.amazon.com
+website: https://www.aboutamazon.com
+enabled: false
 ---
