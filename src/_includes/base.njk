@@ -17,7 +17,7 @@
     />
     <link rel="stylesheet" href="{{ '/css/style.css' | url }}" />
 
-    {# Preload every other page's HTML so scroll/link navigation is instant (the
+    {# Preload every other page's HTML so link navigation is instant (the
        destination is already cached). rel=prefetch is broadly supported; the
        speculation rules let Chromium prefetch eagerly too.
 
@@ -46,10 +46,7 @@
       }
     </script>
   </head>
-  <body
-    data-scroll-next="{{ scrollNav.next | url if scrollNav.next else '' }}"
-    data-scroll-prev="{{ scrollNav.prev | url if scrollNav.prev else '' }}"
-  >
+  <body>
     <div class="layout">
       <nav class="sidebar">
         <ul>
@@ -87,7 +84,6 @@
       </svg>
     </a>
     {% endif %}
-    <script src="{{ '/js/lethargy.js' | url }}" defer></script>
-    <script src="{{ '/js/scroll-nav.js' | url }}" defer></script>
+    <script src="{{ '/js/chevron.js' | url }}" defer></script>
   </body>
 </html>
