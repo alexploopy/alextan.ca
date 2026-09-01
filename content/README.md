@@ -72,7 +72,7 @@ the end (alphabetically by title). Everything else (experiences, awards) is
 newest-first by date.
 
     [
-      "alfred",
+      "kappa",
       "strata",
       "portfolio-site"
     ]
