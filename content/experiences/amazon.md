@@ -6,6 +6,6 @@ logo: /img/experiences/logos/amazon_logo.webp
 website: https://www.aboutamazon.com
 ---
 
-Core recommendations team. Offline model serving, agentic categorization and scoring. 
+On one of the core recommendations teams. Worked on offline model serving, agentic categorization and recommendation scoring. 
 
-Played a lot of poker and jammed ace five suited everytime. Two-thirds VPIP.
+Played a lot of poker and jammed A5s UTG every time. Two-thirds VPIP, somehow a winning player.

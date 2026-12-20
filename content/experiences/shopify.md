@@ -6,7 +6,7 @@ logo: /img/experiences/logos/shopify_logo.webp
 website: https://www.shopify.com
 ---
 
-At Shopify, I was an intern on the Channels Team, working on the backend for the core [Shopify API](https://shopify.dev/docs/api). My work included developing [multi-channel support for sales-channels](https://www.shopify.com/ca/enterprise/blog/multi-channel-marketing) as well as working on the [agentic channels V2 release](https://www.shopify.com/ca/blog/how-agentic-commerce-works). 
+On the Channels Team, working on the backend for the core [Shopify API](https://shopify.dev/docs/api). Developed [multi-channel support for sales-channels](https://www.shopify.com/ca/enterprise/blog/multi-channel-marketing) as well as worked on the [agentic channels V2 release](https://www.shopify.com/ca/blog/how-agentic-commerce-works). 
 
 I met a ton of super cool people and made a lot of new friends. Also, got super good at FIFA and ping pong.
 
