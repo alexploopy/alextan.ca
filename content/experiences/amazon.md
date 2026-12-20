@@ -8,4 +8,4 @@ website: https://www.aboutamazon.com
 
 Core recommendations team. Offline model serving, agentic categorization and scoring. 
 
-Played a lot of poker and jammed ace five suited everytime. Two-thirds VPIP,.
+Played a lot of poker and jammed ace five suited everytime. Two-thirds VPIP.
