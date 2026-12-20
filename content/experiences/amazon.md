@@ -8,4 +8,4 @@ website: https://www.aboutamazon.com
 
 On one of the core recommendations teams. Worked on offline model serving, agentic categorization and recommendation scoring. 
 
-Played a lot of poker and jammed A5s UTG every time. Two-thirds VPIP, somehow a winning player.
+Played a lot of poker and jammed A5s UTG every time. Two-thirds VPIP, somehow a winning player. Hit top-50 on Amazon ranked Krillion leaderboard.
