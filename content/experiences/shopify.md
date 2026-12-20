@@ -2,8 +2,6 @@
 title: Shopify
 date: 2026-01-01
 dates: 2026
-role: Software Engineering Intern
-location: Toronto, ON
 logo: /img/experiences/logos/shopify_logo.webp
 website: https://www.shopify.com
 ---
